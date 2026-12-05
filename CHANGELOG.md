@@ -1,3 +1,20 @@
+## 2.0.0
+
+### Breaking changes
+
+- Product, cart, and order models now include server-formatted `display_*`
+  fields. Freezed `.when()` callbacks for models with new fields must accept
+  the additional values, and `toJson()` includes the new keys (including null
+  values).
+
+### Added
+
+- Add product sale helpers and buyable-variant selection.
+- Add typed payment-session amount, currency, and provider data accessors.
+- Add typed checkout fields for payment method, selected delivery rate, and
+  payment-session result.
+- Allow configuring the HTTP `User-Agent`.
+
 ## 1.0.2
 
 - Make invalid base URL errors more actionable by showing the supplied URI and an absolute HTTP(S) example.
