@@ -11,7 +11,7 @@ abstract class Price with _$Price {
   /// Creates a price.
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
   const factory Price({
-    required String id,
+    String? id,
     @JsonKey(unknownEnumValue: CurrencyCode.unknown) CurrencyCode? currency,
     String? amount,
     String? displayAmount,
@@ -24,8 +24,12 @@ abstract class Price with _$Price {
   factory Price.fromJson(Map<String, Object?> json) => _$PriceFromJson(json);
 
   /// Unique identifier.
+  ///
+  /// Nullable: the live Store API may send `null` for prices embedded in
+  /// variants (`GET /products/{id}?expand=variants`, verified live
+  /// 2026-12-05), although `Price.ts` and `store.yaml` declare it required.
   @override
-  String get id;
+  String? get id;
 
   /// Pricing currency, when reported.
   @override

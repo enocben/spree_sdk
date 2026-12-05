@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Price {
 
- String get id;@JsonKey(unknownEnumValue: CurrencyCode.unknown) CurrencyCode? get currency; String? get amount; String? get displayAmount; String? get compareAtAmount; String? get displayCompareAtAmount; String? get priceListId;
+ String? get id;@JsonKey(unknownEnumValue: CurrencyCode.unknown) CurrencyCode? get currency; String? get amount; String? get displayAmount; String? get compareAtAmount; String? get displayCompareAtAmount; String? get priceListId;
 /// Create a copy of Price
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $PriceCopyWith<$Res>  {
   factory $PriceCopyWith(Price value, $Res Function(Price) _then) = _$PriceCopyWithImpl;
 @useResult
 $Res call({
- String id,@JsonKey(unknownEnumValue: CurrencyCode.unknown) CurrencyCode? currency, String? amount, String? displayAmount, String? compareAtAmount, String? displayCompareAtAmount, String? priceListId
+ String? id,@JsonKey(unknownEnumValue: CurrencyCode.unknown) CurrencyCode? currency, String? amount, String? displayAmount, String? compareAtAmount, String? displayCompareAtAmount, String? priceListId
 });
 
 
@@ -71,10 +71,10 @@ class _$PriceCopyWithImpl<$Res>
 
 /// Create a copy of Price
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? currency = freezed,Object? amount = freezed,Object? displayAmount = freezed,Object? compareAtAmount = freezed,Object? displayCompareAtAmount = freezed,Object? priceListId = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? currency = freezed,Object? amount = freezed,Object? displayAmount = freezed,Object? compareAtAmount = freezed,Object? displayCompareAtAmount = freezed,Object? priceListId = freezed,}) {
   return _then(Price(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,currency: freezed == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String?,currency: freezed == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
 as CurrencyCode?,amount: freezed == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
 as String?,displayAmount: freezed == displayAmount ? _self.displayAmount : displayAmount // ignore: cast_nullable_to_non_nullable
 as String?,compareAtAmount: freezed == compareAtAmount ? _self.compareAtAmount : compareAtAmount // ignore: cast_nullable_to_non_nullable
@@ -165,7 +165,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(unknownEnumValue: CurrencyCode.unknown)  CurrencyCode? currency,  String? amount,  String? displayAmount,  String? compareAtAmount,  String? displayCompareAtAmount,  String? priceListId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? id, @JsonKey(unknownEnumValue: CurrencyCode.unknown)  CurrencyCode? currency,  String? amount,  String? displayAmount,  String? compareAtAmount,  String? displayCompareAtAmount,  String? priceListId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Price() when $default != null:
 return $default(_that.id,_that.currency,_that.amount,_that.displayAmount,_that.compareAtAmount,_that.displayCompareAtAmount,_that.priceListId);case _:
@@ -186,7 +186,7 @@ return $default(_that.id,_that.currency,_that.amount,_that.displayAmount,_that.c
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(unknownEnumValue: CurrencyCode.unknown)  CurrencyCode? currency,  String? amount,  String? displayAmount,  String? compareAtAmount,  String? displayCompareAtAmount,  String? priceListId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? id, @JsonKey(unknownEnumValue: CurrencyCode.unknown)  CurrencyCode? currency,  String? amount,  String? displayAmount,  String? compareAtAmount,  String? displayCompareAtAmount,  String? priceListId)  $default,) {final _that = this;
 switch (_that) {
 case _Price():
 return $default(_that.id,_that.currency,_that.amount,_that.displayAmount,_that.compareAtAmount,_that.displayCompareAtAmount,_that.priceListId);case _:
@@ -206,7 +206,7 @@ return $default(_that.id,_that.currency,_that.amount,_that.displayAmount,_that.c
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(unknownEnumValue: CurrencyCode.unknown)  CurrencyCode? currency,  String? amount,  String? displayAmount,  String? compareAtAmount,  String? displayCompareAtAmount,  String? priceListId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? id, @JsonKey(unknownEnumValue: CurrencyCode.unknown)  CurrencyCode? currency,  String? amount,  String? displayAmount,  String? compareAtAmount,  String? displayCompareAtAmount,  String? priceListId)?  $default,) {final _that = this;
 switch (_that) {
 case _Price() when $default != null:
 return $default(_that.id,_that.currency,_that.amount,_that.displayAmount,_that.compareAtAmount,_that.displayCompareAtAmount,_that.priceListId);case _:
@@ -221,10 +221,10 @@ return $default(_that.id,_that.currency,_that.amount,_that.displayAmount,_that.c
 
 @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
 class _Price extends Price {
-  const _Price({required this.id, @JsonKey(unknownEnumValue: CurrencyCode.unknown) this.currency, this.amount, this.displayAmount, this.compareAtAmount, this.displayCompareAtAmount, this.priceListId}): super._();
+  const _Price({this.id, @JsonKey(unknownEnumValue: CurrencyCode.unknown) this.currency, this.amount, this.displayAmount, this.compareAtAmount, this.displayCompareAtAmount, this.priceListId}): super._();
   factory _Price.fromJson(Map<String, dynamic> json) => _$PriceFromJson(json);
 
-@override final  String id;
+@override final  String? id;
 @override@JsonKey(unknownEnumValue: CurrencyCode.unknown) final  CurrencyCode? currency;
 @override final  String? amount;
 @override final  String? displayAmount;
@@ -267,7 +267,7 @@ abstract mixin class _$PriceCopyWith<$Res> implements $PriceCopyWith<$Res> {
   factory _$PriceCopyWith(_Price value, $Res Function(_Price) _then) = __$PriceCopyWithImpl;
 @override @useResult
 $Res call({
- String id,@JsonKey(unknownEnumValue: CurrencyCode.unknown) CurrencyCode? currency, String? amount, String? displayAmount, String? compareAtAmount, String? displayCompareAtAmount, String? priceListId
+ String? id,@JsonKey(unknownEnumValue: CurrencyCode.unknown) CurrencyCode? currency, String? amount, String? displayAmount, String? compareAtAmount, String? displayCompareAtAmount, String? priceListId
 });
 
 
@@ -284,10 +284,10 @@ class __$PriceCopyWithImpl<$Res>
 
 /// Create a copy of Price
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? currency = freezed,Object? amount = freezed,Object? displayAmount = freezed,Object? compareAtAmount = freezed,Object? displayCompareAtAmount = freezed,Object? priceListId = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? currency = freezed,Object? amount = freezed,Object? displayAmount = freezed,Object? compareAtAmount = freezed,Object? displayCompareAtAmount = freezed,Object? priceListId = freezed,}) {
   return _then(_Price(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,currency: freezed == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String?,currency: freezed == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
 as CurrencyCode?,amount: freezed == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
 as String?,displayAmount: freezed == displayAmount ? _self.displayAmount : displayAmount // ignore: cast_nullable_to_non_nullable
 as String?,compareAtAmount: freezed == compareAtAmount ? _self.compareAtAmount : compareAtAmount // ignore: cast_nullable_to_non_nullable
@@ -1969,7 +1969,7 @@ $PriceHistoryCopyWith<$Res>? get priorPrice {
 /// @nodoc
 mixin _$Product {
 
- String get id; String get name; String get slug; String? get metaTitle; String? get metaDescription; String? get metaKeywords; int get variantCount; String? get availableOn; String? get preorderShipsAt; bool get purchasable; bool get preorder; bool get inStock; bool get backorderable; bool get available; String? get description; String? get descriptionHtml; String get defaultVariantId; String? get buyBoxVariantId; String? get thumbnailUrl; List<String> get tags; Price get price; Price? get originalPrice; String? get sellerId; Seller? get seller; Media? get primaryMedia;@JsonKey(includeIfNull: false) List<Media>? get media;@JsonKey(includeIfNull: false) List<Variant>? get variants; Variant? get defaultVariant;@JsonKey(includeIfNull: false) List<OptionType>? get optionTypes;@JsonKey(includeIfNull: false) List<OptionValue>? get optionValues;@JsonKey(includeIfNull: false) List<Category>? get categories;@JsonKey(includeIfNull: false) List<CustomField>? get customFields; PriceHistory? get priorPrice;
+ String get id; String get name; String? get slug; String? get metaTitle; String? get metaDescription; String? get metaKeywords; int? get variantCount; String? get availableOn; String? get preorderShipsAt; bool? get purchasable; bool? get preorder; bool? get inStock; bool? get backorderable; bool? get available; String? get description; String? get descriptionHtml; String? get defaultVariantId; String? get buyBoxVariantId; String? get thumbnailUrl; List<String>? get tags; Price? get price; Price? get originalPrice; String? get sellerId; Seller? get seller; Media? get primaryMedia;@JsonKey(includeIfNull: false) List<Media>? get media;@JsonKey(includeIfNull: false) List<Variant>? get variants; Variant? get defaultVariant;@JsonKey(includeIfNull: false) List<OptionType>? get optionTypes;@JsonKey(includeIfNull: false) List<OptionValue>? get optionValues;@JsonKey(includeIfNull: false) List<Category>? get categories;@JsonKey(includeIfNull: false) List<CustomField>? get customFields; PriceHistory? get priorPrice;
 /// Create a copy of Product
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2007,11 +2007,11 @@ abstract mixin class $ProductCopyWith<$Res>  {
   factory $ProductCopyWith(Product value, $Res Function(Product) _then) = _$ProductCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String slug, String? metaTitle, String? metaDescription, String? metaKeywords, int variantCount, String? availableOn, String? preorderShipsAt, bool purchasable, bool preorder, bool inStock, bool backorderable, bool available, String? description, String? descriptionHtml, String defaultVariantId, String? buyBoxVariantId, String? thumbnailUrl, List<String> tags, Price price, Price? originalPrice, String? sellerId, Seller? seller, Media? primaryMedia,@JsonKey(includeIfNull: false) List<Media>? media,@JsonKey(includeIfNull: false) List<Variant>? variants, Variant? defaultVariant,@JsonKey(includeIfNull: false) List<OptionType>? optionTypes,@JsonKey(includeIfNull: false) List<OptionValue>? optionValues,@JsonKey(includeIfNull: false) List<Category>? categories,@JsonKey(includeIfNull: false) List<CustomField>? customFields, PriceHistory? priorPrice
+ String id, String name, String? slug, String? metaTitle, String? metaDescription, String? metaKeywords, int? variantCount, String? availableOn, String? preorderShipsAt, bool? purchasable, bool? preorder, bool? inStock, bool? backorderable, bool? available, String? description, String? descriptionHtml, String? defaultVariantId, String? buyBoxVariantId, String? thumbnailUrl, List<String>? tags, Price? price, Price? originalPrice, String? sellerId, Seller? seller, Media? primaryMedia,@JsonKey(includeIfNull: false) List<Media>? media,@JsonKey(includeIfNull: false) List<Variant>? variants, Variant? defaultVariant,@JsonKey(includeIfNull: false) List<OptionType>? optionTypes,@JsonKey(includeIfNull: false) List<OptionValue>? optionValues,@JsonKey(includeIfNull: false) List<Category>? categories,@JsonKey(includeIfNull: false) List<CustomField>? customFields, PriceHistory? priorPrice
 });
 
 
-$PriceCopyWith<$Res> get price;$PriceCopyWith<$Res>? get originalPrice;$SellerCopyWith<$Res>? get seller;$MediaCopyWith<$Res>? get primaryMedia;$VariantCopyWith<$Res>? get defaultVariant;$PriceHistoryCopyWith<$Res>? get priorPrice;
+$PriceCopyWith<$Res>? get price;$PriceCopyWith<$Res>? get originalPrice;$SellerCopyWith<$Res>? get seller;$MediaCopyWith<$Res>? get primaryMedia;$VariantCopyWith<$Res>? get defaultVariant;$PriceHistoryCopyWith<$Res>? get priorPrice;
 
 }
 /// @nodoc
@@ -2024,30 +2024,30 @@ class _$ProductCopyWithImpl<$Res>
 
 /// Create a copy of Product
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? slug = null,Object? metaTitle = freezed,Object? metaDescription = freezed,Object? metaKeywords = freezed,Object? variantCount = null,Object? availableOn = freezed,Object? preorderShipsAt = freezed,Object? purchasable = null,Object? preorder = null,Object? inStock = null,Object? backorderable = null,Object? available = null,Object? description = freezed,Object? descriptionHtml = freezed,Object? defaultVariantId = null,Object? buyBoxVariantId = freezed,Object? thumbnailUrl = freezed,Object? tags = null,Object? price = null,Object? originalPrice = freezed,Object? sellerId = freezed,Object? seller = freezed,Object? primaryMedia = freezed,Object? media = freezed,Object? variants = freezed,Object? defaultVariant = freezed,Object? optionTypes = freezed,Object? optionValues = freezed,Object? categories = freezed,Object? customFields = freezed,Object? priorPrice = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? slug = freezed,Object? metaTitle = freezed,Object? metaDescription = freezed,Object? metaKeywords = freezed,Object? variantCount = freezed,Object? availableOn = freezed,Object? preorderShipsAt = freezed,Object? purchasable = freezed,Object? preorder = freezed,Object? inStock = freezed,Object? backorderable = freezed,Object? available = freezed,Object? description = freezed,Object? descriptionHtml = freezed,Object? defaultVariantId = freezed,Object? buyBoxVariantId = freezed,Object? thumbnailUrl = freezed,Object? tags = freezed,Object? price = freezed,Object? originalPrice = freezed,Object? sellerId = freezed,Object? seller = freezed,Object? primaryMedia = freezed,Object? media = freezed,Object? variants = freezed,Object? defaultVariant = freezed,Object? optionTypes = freezed,Object? optionValues = freezed,Object? categories = freezed,Object? customFields = freezed,Object? priorPrice = freezed,}) {
   return _then(Product(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
-as String,metaTitle: freezed == metaTitle ? _self.metaTitle : metaTitle // ignore: cast_nullable_to_non_nullable
+as String,slug: freezed == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+as String?,metaTitle: freezed == metaTitle ? _self.metaTitle : metaTitle // ignore: cast_nullable_to_non_nullable
 as String?,metaDescription: freezed == metaDescription ? _self.metaDescription : metaDescription // ignore: cast_nullable_to_non_nullable
 as String?,metaKeywords: freezed == metaKeywords ? _self.metaKeywords : metaKeywords // ignore: cast_nullable_to_non_nullable
-as String?,variantCount: null == variantCount ? _self.variantCount : variantCount // ignore: cast_nullable_to_non_nullable
-as int,availableOn: freezed == availableOn ? _self.availableOn : availableOn // ignore: cast_nullable_to_non_nullable
+as String?,variantCount: freezed == variantCount ? _self.variantCount : variantCount // ignore: cast_nullable_to_non_nullable
+as int?,availableOn: freezed == availableOn ? _self.availableOn : availableOn // ignore: cast_nullable_to_non_nullable
 as String?,preorderShipsAt: freezed == preorderShipsAt ? _self.preorderShipsAt : preorderShipsAt // ignore: cast_nullable_to_non_nullable
-as String?,purchasable: null == purchasable ? _self.purchasable : purchasable // ignore: cast_nullable_to_non_nullable
-as bool,preorder: null == preorder ? _self.preorder : preorder // ignore: cast_nullable_to_non_nullable
-as bool,inStock: null == inStock ? _self.inStock : inStock // ignore: cast_nullable_to_non_nullable
-as bool,backorderable: null == backorderable ? _self.backorderable : backorderable // ignore: cast_nullable_to_non_nullable
-as bool,available: null == available ? _self.available : available // ignore: cast_nullable_to_non_nullable
-as bool,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,purchasable: freezed == purchasable ? _self.purchasable : purchasable // ignore: cast_nullable_to_non_nullable
+as bool?,preorder: freezed == preorder ? _self.preorder : preorder // ignore: cast_nullable_to_non_nullable
+as bool?,inStock: freezed == inStock ? _self.inStock : inStock // ignore: cast_nullable_to_non_nullable
+as bool?,backorderable: freezed == backorderable ? _self.backorderable : backorderable // ignore: cast_nullable_to_non_nullable
+as bool?,available: freezed == available ? _self.available : available // ignore: cast_nullable_to_non_nullable
+as bool?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,descriptionHtml: freezed == descriptionHtml ? _self.descriptionHtml : descriptionHtml // ignore: cast_nullable_to_non_nullable
-as String?,defaultVariantId: null == defaultVariantId ? _self.defaultVariantId : defaultVariantId // ignore: cast_nullable_to_non_nullable
-as String,buyBoxVariantId: freezed == buyBoxVariantId ? _self.buyBoxVariantId : buyBoxVariantId // ignore: cast_nullable_to_non_nullable
+as String?,defaultVariantId: freezed == defaultVariantId ? _self.defaultVariantId : defaultVariantId // ignore: cast_nullable_to_non_nullable
+as String?,buyBoxVariantId: freezed == buyBoxVariantId ? _self.buyBoxVariantId : buyBoxVariantId // ignore: cast_nullable_to_non_nullable
 as String?,thumbnailUrl: freezed == thumbnailUrl ? _self.thumbnailUrl : thumbnailUrl // ignore: cast_nullable_to_non_nullable
-as String?,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
-as List<String>,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
-as Price,originalPrice: freezed == originalPrice ? _self.originalPrice : originalPrice // ignore: cast_nullable_to_non_nullable
+as String?,tags: freezed == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
+as List<String>?,price: freezed == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as Price?,originalPrice: freezed == originalPrice ? _self.originalPrice : originalPrice // ignore: cast_nullable_to_non_nullable
 as Price?,sellerId: freezed == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
 as String?,seller: freezed == seller ? _self.seller : seller // ignore: cast_nullable_to_non_nullable
 as Seller?,primaryMedia: freezed == primaryMedia ? _self.primaryMedia : primaryMedia // ignore: cast_nullable_to_non_nullable
@@ -2066,9 +2066,12 @@ as PriceHistory?,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$PriceCopyWith<$Res> get price {
-  
-  return $PriceCopyWith<$Res>(_self.price, (value) {
+$PriceCopyWith<$Res>? get price {
+    if (_self.price == null) {
+    return null;
+  }
+
+  return $PriceCopyWith<$Res>(_self.price!, (value) {
     return _then(_self.copyWith(price: value));
   });
 }/// Create a copy of Product
@@ -2213,7 +2216,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String slug,  String? metaTitle,  String? metaDescription,  String? metaKeywords,  int variantCount,  String? availableOn,  String? preorderShipsAt,  bool purchasable,  bool preorder,  bool inStock,  bool backorderable,  bool available,  String? description,  String? descriptionHtml,  String defaultVariantId,  String? buyBoxVariantId,  String? thumbnailUrl,  List<String> tags,  Price price,  Price? originalPrice,  String? sellerId,  Seller? seller,  Media? primaryMedia, @JsonKey(includeIfNull: false)  List<Media>? media, @JsonKey(includeIfNull: false)  List<Variant>? variants,  Variant? defaultVariant, @JsonKey(includeIfNull: false)  List<OptionType>? optionTypes, @JsonKey(includeIfNull: false)  List<OptionValue>? optionValues, @JsonKey(includeIfNull: false)  List<Category>? categories, @JsonKey(includeIfNull: false)  List<CustomField>? customFields,  PriceHistory? priorPrice)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String? slug,  String? metaTitle,  String? metaDescription,  String? metaKeywords,  int? variantCount,  String? availableOn,  String? preorderShipsAt,  bool? purchasable,  bool? preorder,  bool? inStock,  bool? backorderable,  bool? available,  String? description,  String? descriptionHtml,  String? defaultVariantId,  String? buyBoxVariantId,  String? thumbnailUrl,  List<String>? tags,  Price? price,  Price? originalPrice,  String? sellerId,  Seller? seller,  Media? primaryMedia, @JsonKey(includeIfNull: false)  List<Media>? media, @JsonKey(includeIfNull: false)  List<Variant>? variants,  Variant? defaultVariant, @JsonKey(includeIfNull: false)  List<OptionType>? optionTypes, @JsonKey(includeIfNull: false)  List<OptionValue>? optionValues, @JsonKey(includeIfNull: false)  List<Category>? categories, @JsonKey(includeIfNull: false)  List<CustomField>? customFields,  PriceHistory? priorPrice)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Product() when $default != null:
 return $default(_that.id,_that.name,_that.slug,_that.metaTitle,_that.metaDescription,_that.metaKeywords,_that.variantCount,_that.availableOn,_that.preorderShipsAt,_that.purchasable,_that.preorder,_that.inStock,_that.backorderable,_that.available,_that.description,_that.descriptionHtml,_that.defaultVariantId,_that.buyBoxVariantId,_that.thumbnailUrl,_that.tags,_that.price,_that.originalPrice,_that.sellerId,_that.seller,_that.primaryMedia,_that.media,_that.variants,_that.defaultVariant,_that.optionTypes,_that.optionValues,_that.categories,_that.customFields,_that.priorPrice);case _:
@@ -2234,7 +2237,7 @@ return $default(_that.id,_that.name,_that.slug,_that.metaTitle,_that.metaDescrip
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String slug,  String? metaTitle,  String? metaDescription,  String? metaKeywords,  int variantCount,  String? availableOn,  String? preorderShipsAt,  bool purchasable,  bool preorder,  bool inStock,  bool backorderable,  bool available,  String? description,  String? descriptionHtml,  String defaultVariantId,  String? buyBoxVariantId,  String? thumbnailUrl,  List<String> tags,  Price price,  Price? originalPrice,  String? sellerId,  Seller? seller,  Media? primaryMedia, @JsonKey(includeIfNull: false)  List<Media>? media, @JsonKey(includeIfNull: false)  List<Variant>? variants,  Variant? defaultVariant, @JsonKey(includeIfNull: false)  List<OptionType>? optionTypes, @JsonKey(includeIfNull: false)  List<OptionValue>? optionValues, @JsonKey(includeIfNull: false)  List<Category>? categories, @JsonKey(includeIfNull: false)  List<CustomField>? customFields,  PriceHistory? priorPrice)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String? slug,  String? metaTitle,  String? metaDescription,  String? metaKeywords,  int? variantCount,  String? availableOn,  String? preorderShipsAt,  bool? purchasable,  bool? preorder,  bool? inStock,  bool? backorderable,  bool? available,  String? description,  String? descriptionHtml,  String? defaultVariantId,  String? buyBoxVariantId,  String? thumbnailUrl,  List<String>? tags,  Price? price,  Price? originalPrice,  String? sellerId,  Seller? seller,  Media? primaryMedia, @JsonKey(includeIfNull: false)  List<Media>? media, @JsonKey(includeIfNull: false)  List<Variant>? variants,  Variant? defaultVariant, @JsonKey(includeIfNull: false)  List<OptionType>? optionTypes, @JsonKey(includeIfNull: false)  List<OptionValue>? optionValues, @JsonKey(includeIfNull: false)  List<Category>? categories, @JsonKey(includeIfNull: false)  List<CustomField>? customFields,  PriceHistory? priorPrice)  $default,) {final _that = this;
 switch (_that) {
 case _Product():
 return $default(_that.id,_that.name,_that.slug,_that.metaTitle,_that.metaDescription,_that.metaKeywords,_that.variantCount,_that.availableOn,_that.preorderShipsAt,_that.purchasable,_that.preorder,_that.inStock,_that.backorderable,_that.available,_that.description,_that.descriptionHtml,_that.defaultVariantId,_that.buyBoxVariantId,_that.thumbnailUrl,_that.tags,_that.price,_that.originalPrice,_that.sellerId,_that.seller,_that.primaryMedia,_that.media,_that.variants,_that.defaultVariant,_that.optionTypes,_that.optionValues,_that.categories,_that.customFields,_that.priorPrice);case _:
@@ -2254,7 +2257,7 @@ return $default(_that.id,_that.name,_that.slug,_that.metaTitle,_that.metaDescrip
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String slug,  String? metaTitle,  String? metaDescription,  String? metaKeywords,  int variantCount,  String? availableOn,  String? preorderShipsAt,  bool purchasable,  bool preorder,  bool inStock,  bool backorderable,  bool available,  String? description,  String? descriptionHtml,  String defaultVariantId,  String? buyBoxVariantId,  String? thumbnailUrl,  List<String> tags,  Price price,  Price? originalPrice,  String? sellerId,  Seller? seller,  Media? primaryMedia, @JsonKey(includeIfNull: false)  List<Media>? media, @JsonKey(includeIfNull: false)  List<Variant>? variants,  Variant? defaultVariant, @JsonKey(includeIfNull: false)  List<OptionType>? optionTypes, @JsonKey(includeIfNull: false)  List<OptionValue>? optionValues, @JsonKey(includeIfNull: false)  List<Category>? categories, @JsonKey(includeIfNull: false)  List<CustomField>? customFields,  PriceHistory? priorPrice)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String? slug,  String? metaTitle,  String? metaDescription,  String? metaKeywords,  int? variantCount,  String? availableOn,  String? preorderShipsAt,  bool? purchasable,  bool? preorder,  bool? inStock,  bool? backorderable,  bool? available,  String? description,  String? descriptionHtml,  String? defaultVariantId,  String? buyBoxVariantId,  String? thumbnailUrl,  List<String>? tags,  Price? price,  Price? originalPrice,  String? sellerId,  Seller? seller,  Media? primaryMedia, @JsonKey(includeIfNull: false)  List<Media>? media, @JsonKey(includeIfNull: false)  List<Variant>? variants,  Variant? defaultVariant, @JsonKey(includeIfNull: false)  List<OptionType>? optionTypes, @JsonKey(includeIfNull: false)  List<OptionValue>? optionValues, @JsonKey(includeIfNull: false)  List<Category>? categories, @JsonKey(includeIfNull: false)  List<CustomField>? customFields,  PriceHistory? priorPrice)?  $default,) {final _that = this;
 switch (_that) {
 case _Product() when $default != null:
 return $default(_that.id,_that.name,_that.slug,_that.metaTitle,_that.metaDescription,_that.metaKeywords,_that.variantCount,_that.availableOn,_that.preorderShipsAt,_that.purchasable,_that.preorder,_that.inStock,_that.backorderable,_that.available,_that.description,_that.descriptionHtml,_that.defaultVariantId,_that.buyBoxVariantId,_that.thumbnailUrl,_that.tags,_that.price,_that.originalPrice,_that.sellerId,_that.seller,_that.primaryMedia,_that.media,_that.variants,_that.defaultVariant,_that.optionTypes,_that.optionValues,_that.categories,_that.customFields,_that.priorPrice);case _:
@@ -2269,30 +2272,30 @@ return $default(_that.id,_that.name,_that.slug,_that.metaTitle,_that.metaDescrip
 
 @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
 class _Product extends Product {
-  const _Product({required this.id, required this.name, required this.slug, this.metaTitle, this.metaDescription, this.metaKeywords, required this.variantCount, this.availableOn, this.preorderShipsAt, required this.purchasable, required this.preorder, required this.inStock, required this.backorderable, required this.available, this.description, this.descriptionHtml, required this.defaultVariantId, this.buyBoxVariantId, this.thumbnailUrl, required this.tags, required this.price, this.originalPrice, this.sellerId, this.seller, this.primaryMedia, @JsonKey(includeIfNull: false) this.media, @JsonKey(includeIfNull: false) this.variants, this.defaultVariant, @JsonKey(includeIfNull: false) this.optionTypes, @JsonKey(includeIfNull: false) this.optionValues, @JsonKey(includeIfNull: false) this.categories, @JsonKey(includeIfNull: false) this.customFields, this.priorPrice}): super._();
+  const _Product({required this.id, required this.name, this.slug, this.metaTitle, this.metaDescription, this.metaKeywords, this.variantCount, this.availableOn, this.preorderShipsAt, this.purchasable, this.preorder, this.inStock, this.backorderable, this.available, this.description, this.descriptionHtml, this.defaultVariantId, this.buyBoxVariantId, this.thumbnailUrl, this.tags, this.price, this.originalPrice, this.sellerId, this.seller, this.primaryMedia, @JsonKey(includeIfNull: false) this.media, @JsonKey(includeIfNull: false) this.variants, this.defaultVariant, @JsonKey(includeIfNull: false) this.optionTypes, @JsonKey(includeIfNull: false) this.optionValues, @JsonKey(includeIfNull: false) this.categories, @JsonKey(includeIfNull: false) this.customFields, this.priorPrice}): super._();
   factory _Product.fromJson(Map<String, dynamic> json) => _$ProductFromJson(json);
 
 @override final  String id;
 @override final  String name;
-@override final  String slug;
+@override final  String? slug;
 @override final  String? metaTitle;
 @override final  String? metaDescription;
 @override final  String? metaKeywords;
-@override final  int variantCount;
+@override final  int? variantCount;
 @override final  String? availableOn;
 @override final  String? preorderShipsAt;
-@override final  bool purchasable;
-@override final  bool preorder;
-@override final  bool inStock;
-@override final  bool backorderable;
-@override final  bool available;
+@override final  bool? purchasable;
+@override final  bool? preorder;
+@override final  bool? inStock;
+@override final  bool? backorderable;
+@override final  bool? available;
 @override final  String? description;
 @override final  String? descriptionHtml;
-@override final  String defaultVariantId;
+@override final  String? defaultVariantId;
 @override final  String? buyBoxVariantId;
 @override final  String? thumbnailUrl;
-@override final  List<String> tags;
-@override final  Price price;
+@override final  List<String>? tags;
+@override final  Price? price;
 @override final  Price? originalPrice;
 @override final  String? sellerId;
 @override final  Seller? seller;
@@ -2341,11 +2344,11 @@ abstract mixin class _$ProductCopyWith<$Res> implements $ProductCopyWith<$Res> {
   factory _$ProductCopyWith(_Product value, $Res Function(_Product) _then) = __$ProductCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, String slug, String? metaTitle, String? metaDescription, String? metaKeywords, int variantCount, String? availableOn, String? preorderShipsAt, bool purchasable, bool preorder, bool inStock, bool backorderable, bool available, String? description, String? descriptionHtml, String defaultVariantId, String? buyBoxVariantId, String? thumbnailUrl, List<String> tags, Price price, Price? originalPrice, String? sellerId, Seller? seller, Media? primaryMedia,@JsonKey(includeIfNull: false) List<Media>? media,@JsonKey(includeIfNull: false) List<Variant>? variants, Variant? defaultVariant,@JsonKey(includeIfNull: false) List<OptionType>? optionTypes,@JsonKey(includeIfNull: false) List<OptionValue>? optionValues,@JsonKey(includeIfNull: false) List<Category>? categories,@JsonKey(includeIfNull: false) List<CustomField>? customFields, PriceHistory? priorPrice
+ String id, String name, String? slug, String? metaTitle, String? metaDescription, String? metaKeywords, int? variantCount, String? availableOn, String? preorderShipsAt, bool? purchasable, bool? preorder, bool? inStock, bool? backorderable, bool? available, String? description, String? descriptionHtml, String? defaultVariantId, String? buyBoxVariantId, String? thumbnailUrl, List<String>? tags, Price? price, Price? originalPrice, String? sellerId, Seller? seller, Media? primaryMedia,@JsonKey(includeIfNull: false) List<Media>? media,@JsonKey(includeIfNull: false) List<Variant>? variants, Variant? defaultVariant,@JsonKey(includeIfNull: false) List<OptionType>? optionTypes,@JsonKey(includeIfNull: false) List<OptionValue>? optionValues,@JsonKey(includeIfNull: false) List<Category>? categories,@JsonKey(includeIfNull: false) List<CustomField>? customFields, PriceHistory? priorPrice
 });
 
 
-@override $PriceCopyWith<$Res> get price;@override $PriceCopyWith<$Res>? get originalPrice;@override $SellerCopyWith<$Res>? get seller;@override $MediaCopyWith<$Res>? get primaryMedia;@override $VariantCopyWith<$Res>? get defaultVariant;@override $PriceHistoryCopyWith<$Res>? get priorPrice;
+@override $PriceCopyWith<$Res>? get price;@override $PriceCopyWith<$Res>? get originalPrice;@override $SellerCopyWith<$Res>? get seller;@override $MediaCopyWith<$Res>? get primaryMedia;@override $VariantCopyWith<$Res>? get defaultVariant;@override $PriceHistoryCopyWith<$Res>? get priorPrice;
 
 }
 /// @nodoc
@@ -2358,30 +2361,30 @@ class __$ProductCopyWithImpl<$Res>
 
 /// Create a copy of Product
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? slug = null,Object? metaTitle = freezed,Object? metaDescription = freezed,Object? metaKeywords = freezed,Object? variantCount = null,Object? availableOn = freezed,Object? preorderShipsAt = freezed,Object? purchasable = null,Object? preorder = null,Object? inStock = null,Object? backorderable = null,Object? available = null,Object? description = freezed,Object? descriptionHtml = freezed,Object? defaultVariantId = null,Object? buyBoxVariantId = freezed,Object? thumbnailUrl = freezed,Object? tags = null,Object? price = null,Object? originalPrice = freezed,Object? sellerId = freezed,Object? seller = freezed,Object? primaryMedia = freezed,Object? media = freezed,Object? variants = freezed,Object? defaultVariant = freezed,Object? optionTypes = freezed,Object? optionValues = freezed,Object? categories = freezed,Object? customFields = freezed,Object? priorPrice = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? slug = freezed,Object? metaTitle = freezed,Object? metaDescription = freezed,Object? metaKeywords = freezed,Object? variantCount = freezed,Object? availableOn = freezed,Object? preorderShipsAt = freezed,Object? purchasable = freezed,Object? preorder = freezed,Object? inStock = freezed,Object? backorderable = freezed,Object? available = freezed,Object? description = freezed,Object? descriptionHtml = freezed,Object? defaultVariantId = freezed,Object? buyBoxVariantId = freezed,Object? thumbnailUrl = freezed,Object? tags = freezed,Object? price = freezed,Object? originalPrice = freezed,Object? sellerId = freezed,Object? seller = freezed,Object? primaryMedia = freezed,Object? media = freezed,Object? variants = freezed,Object? defaultVariant = freezed,Object? optionTypes = freezed,Object? optionValues = freezed,Object? categories = freezed,Object? customFields = freezed,Object? priorPrice = freezed,}) {
   return _then(_Product(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
-as String,metaTitle: freezed == metaTitle ? _self.metaTitle : metaTitle // ignore: cast_nullable_to_non_nullable
+as String,slug: freezed == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+as String?,metaTitle: freezed == metaTitle ? _self.metaTitle : metaTitle // ignore: cast_nullable_to_non_nullable
 as String?,metaDescription: freezed == metaDescription ? _self.metaDescription : metaDescription // ignore: cast_nullable_to_non_nullable
 as String?,metaKeywords: freezed == metaKeywords ? _self.metaKeywords : metaKeywords // ignore: cast_nullable_to_non_nullable
-as String?,variantCount: null == variantCount ? _self.variantCount : variantCount // ignore: cast_nullable_to_non_nullable
-as int,availableOn: freezed == availableOn ? _self.availableOn : availableOn // ignore: cast_nullable_to_non_nullable
+as String?,variantCount: freezed == variantCount ? _self.variantCount : variantCount // ignore: cast_nullable_to_non_nullable
+as int?,availableOn: freezed == availableOn ? _self.availableOn : availableOn // ignore: cast_nullable_to_non_nullable
 as String?,preorderShipsAt: freezed == preorderShipsAt ? _self.preorderShipsAt : preorderShipsAt // ignore: cast_nullable_to_non_nullable
-as String?,purchasable: null == purchasable ? _self.purchasable : purchasable // ignore: cast_nullable_to_non_nullable
-as bool,preorder: null == preorder ? _self.preorder : preorder // ignore: cast_nullable_to_non_nullable
-as bool,inStock: null == inStock ? _self.inStock : inStock // ignore: cast_nullable_to_non_nullable
-as bool,backorderable: null == backorderable ? _self.backorderable : backorderable // ignore: cast_nullable_to_non_nullable
-as bool,available: null == available ? _self.available : available // ignore: cast_nullable_to_non_nullable
-as bool,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,purchasable: freezed == purchasable ? _self.purchasable : purchasable // ignore: cast_nullable_to_non_nullable
+as bool?,preorder: freezed == preorder ? _self.preorder : preorder // ignore: cast_nullable_to_non_nullable
+as bool?,inStock: freezed == inStock ? _self.inStock : inStock // ignore: cast_nullable_to_non_nullable
+as bool?,backorderable: freezed == backorderable ? _self.backorderable : backorderable // ignore: cast_nullable_to_non_nullable
+as bool?,available: freezed == available ? _self.available : available // ignore: cast_nullable_to_non_nullable
+as bool?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,descriptionHtml: freezed == descriptionHtml ? _self.descriptionHtml : descriptionHtml // ignore: cast_nullable_to_non_nullable
-as String?,defaultVariantId: null == defaultVariantId ? _self.defaultVariantId : defaultVariantId // ignore: cast_nullable_to_non_nullable
-as String,buyBoxVariantId: freezed == buyBoxVariantId ? _self.buyBoxVariantId : buyBoxVariantId // ignore: cast_nullable_to_non_nullable
+as String?,defaultVariantId: freezed == defaultVariantId ? _self.defaultVariantId : defaultVariantId // ignore: cast_nullable_to_non_nullable
+as String?,buyBoxVariantId: freezed == buyBoxVariantId ? _self.buyBoxVariantId : buyBoxVariantId // ignore: cast_nullable_to_non_nullable
 as String?,thumbnailUrl: freezed == thumbnailUrl ? _self.thumbnailUrl : thumbnailUrl // ignore: cast_nullable_to_non_nullable
-as String?,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
-as List<String>,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
-as Price,originalPrice: freezed == originalPrice ? _self.originalPrice : originalPrice // ignore: cast_nullable_to_non_nullable
+as String?,tags: freezed == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
+as List<String>?,price: freezed == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as Price?,originalPrice: freezed == originalPrice ? _self.originalPrice : originalPrice // ignore: cast_nullable_to_non_nullable
 as Price?,sellerId: freezed == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
 as String?,seller: freezed == seller ? _self.seller : seller // ignore: cast_nullable_to_non_nullable
 as Seller?,primaryMedia: freezed == primaryMedia ? _self.primaryMedia : primaryMedia // ignore: cast_nullable_to_non_nullable
@@ -2401,9 +2404,12 @@ as PriceHistory?,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$PriceCopyWith<$Res> get price {
-  
-  return $PriceCopyWith<$Res>(_self.price, (value) {
+$PriceCopyWith<$Res>? get price {
+    if (_self.price == null) {
+    return null;
+  }
+
+  return $PriceCopyWith<$Res>(_self.price!, (value) {
     return _then(_self.copyWith(price: value));
   });
 }/// Create a copy of Product
@@ -4940,7 +4946,7 @@ as String?,
 /// @nodoc
 mixin _$ProductFiltersResponse {
 
- String get id; String get defaultSort; int get totalCount;@JsonKey(fromJson: _productFiltersFromJson, toJson: _productFiltersToJson) List<ProductFilter> get filters; List<ProductFilterSortOption> get sortOptions;
+ String? get id; String get defaultSort; int get totalCount;@JsonKey(fromJson: _productFiltersFromJson, toJson: _productFiltersToJson) List<ProductFilter> get filters; List<ProductFilterSortOption> get sortOptions;
 /// Create a copy of ProductFiltersResponse
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -4978,7 +4984,7 @@ abstract mixin class $ProductFiltersResponseCopyWith<$Res>  {
   factory $ProductFiltersResponseCopyWith(ProductFiltersResponse value, $Res Function(ProductFiltersResponse) _then) = _$ProductFiltersResponseCopyWithImpl;
 @useResult
 $Res call({
- String id, String defaultSort, int totalCount,@JsonKey(fromJson: _productFiltersFromJson, toJson: _productFiltersToJson) List<ProductFilter> filters, List<ProductFilterSortOption> sortOptions
+ String? id, String defaultSort, int totalCount,@JsonKey(fromJson: _productFiltersFromJson, toJson: _productFiltersToJson) List<ProductFilter> filters, List<ProductFilterSortOption> sortOptions
 });
 
 
@@ -4995,10 +5001,10 @@ class _$ProductFiltersResponseCopyWithImpl<$Res>
 
 /// Create a copy of ProductFiltersResponse
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? defaultSort = null,Object? totalCount = null,Object? filters = null,Object? sortOptions = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? defaultSort = null,Object? totalCount = null,Object? filters = null,Object? sortOptions = null,}) {
   return _then(ProductFiltersResponse(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,defaultSort: null == defaultSort ? _self.defaultSort : defaultSort // ignore: cast_nullable_to_non_nullable
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String?,defaultSort: null == defaultSort ? _self.defaultSort : defaultSort // ignore: cast_nullable_to_non_nullable
 as String,totalCount: null == totalCount ? _self.totalCount : totalCount // ignore: cast_nullable_to_non_nullable
 as int,filters: null == filters ? _self.filters : filters // ignore: cast_nullable_to_non_nullable
 as List<ProductFilter>,sortOptions: null == sortOptions ? _self.sortOptions : sortOptions // ignore: cast_nullable_to_non_nullable
@@ -5087,7 +5093,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String defaultSort,  int totalCount, @JsonKey(fromJson: _productFiltersFromJson, toJson: _productFiltersToJson)  List<ProductFilter> filters,  List<ProductFilterSortOption> sortOptions)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? id,  String defaultSort,  int totalCount, @JsonKey(fromJson: _productFiltersFromJson, toJson: _productFiltersToJson)  List<ProductFilter> filters,  List<ProductFilterSortOption> sortOptions)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProductFiltersResponse() when $default != null:
 return $default(_that.id,_that.defaultSort,_that.totalCount,_that.filters,_that.sortOptions);case _:
@@ -5108,7 +5114,7 @@ return $default(_that.id,_that.defaultSort,_that.totalCount,_that.filters,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String defaultSort,  int totalCount, @JsonKey(fromJson: _productFiltersFromJson, toJson: _productFiltersToJson)  List<ProductFilter> filters,  List<ProductFilterSortOption> sortOptions)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? id,  String defaultSort,  int totalCount, @JsonKey(fromJson: _productFiltersFromJson, toJson: _productFiltersToJson)  List<ProductFilter> filters,  List<ProductFilterSortOption> sortOptions)  $default,) {final _that = this;
 switch (_that) {
 case _ProductFiltersResponse():
 return $default(_that.id,_that.defaultSort,_that.totalCount,_that.filters,_that.sortOptions);case _:
@@ -5128,7 +5134,7 @@ return $default(_that.id,_that.defaultSort,_that.totalCount,_that.filters,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String defaultSort,  int totalCount, @JsonKey(fromJson: _productFiltersFromJson, toJson: _productFiltersToJson)  List<ProductFilter> filters,  List<ProductFilterSortOption> sortOptions)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? id,  String defaultSort,  int totalCount, @JsonKey(fromJson: _productFiltersFromJson, toJson: _productFiltersToJson)  List<ProductFilter> filters,  List<ProductFilterSortOption> sortOptions)?  $default,) {final _that = this;
 switch (_that) {
 case _ProductFiltersResponse() when $default != null:
 return $default(_that.id,_that.defaultSort,_that.totalCount,_that.filters,_that.sortOptions);case _:
@@ -5143,10 +5149,10 @@ return $default(_that.id,_that.defaultSort,_that.totalCount,_that.filters,_that.
 
 @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
 class _ProductFiltersResponse extends ProductFiltersResponse {
-  const _ProductFiltersResponse({required this.id, required this.defaultSort, required this.totalCount, @JsonKey(fromJson: _productFiltersFromJson, toJson: _productFiltersToJson) required this.filters, required this.sortOptions}): super._();
+  const _ProductFiltersResponse({this.id, required this.defaultSort, required this.totalCount, @JsonKey(fromJson: _productFiltersFromJson, toJson: _productFiltersToJson) required this.filters, required this.sortOptions}): super._();
   factory _ProductFiltersResponse.fromJson(Map<String, dynamic> json) => _$ProductFiltersResponseFromJson(json);
 
-@override final  String id;
+@override final  String? id;
 @override final  String defaultSort;
 @override final  int totalCount;
 @override@JsonKey(fromJson: _productFiltersFromJson, toJson: _productFiltersToJson) final  List<ProductFilter> filters;
@@ -5187,7 +5193,7 @@ abstract mixin class _$ProductFiltersResponseCopyWith<$Res> implements $ProductF
   factory _$ProductFiltersResponseCopyWith(_ProductFiltersResponse value, $Res Function(_ProductFiltersResponse) _then) = __$ProductFiltersResponseCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String defaultSort, int totalCount,@JsonKey(fromJson: _productFiltersFromJson, toJson: _productFiltersToJson) List<ProductFilter> filters, List<ProductFilterSortOption> sortOptions
+ String? id, String defaultSort, int totalCount,@JsonKey(fromJson: _productFiltersFromJson, toJson: _productFiltersToJson) List<ProductFilter> filters, List<ProductFilterSortOption> sortOptions
 });
 
 
@@ -5204,10 +5210,10 @@ class __$ProductFiltersResponseCopyWithImpl<$Res>
 
 /// Create a copy of ProductFiltersResponse
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? defaultSort = null,Object? totalCount = null,Object? filters = null,Object? sortOptions = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? defaultSort = null,Object? totalCount = null,Object? filters = null,Object? sortOptions = null,}) {
   return _then(_ProductFiltersResponse(
-id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,defaultSort: null == defaultSort ? _self.defaultSort : defaultSort // ignore: cast_nullable_to_non_nullable
+id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String?,defaultSort: null == defaultSort ? _self.defaultSort : defaultSort // ignore: cast_nullable_to_non_nullable
 as String,totalCount: null == totalCount ? _self.totalCount : totalCount // ignore: cast_nullable_to_non_nullable
 as int,filters: null == filters ? _self.filters : filters // ignore: cast_nullable_to_non_nullable
 as List<ProductFilter>,sortOptions: null == sortOptions ? _self.sortOptions : sortOptions // ignore: cast_nullable_to_non_nullable

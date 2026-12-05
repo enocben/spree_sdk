@@ -4,6 +4,11 @@ part of 'product.dart';
 ///
 /// Source: `packages/sdk/src/types/generated/Product.ts`;
 /// SPEC `store.yaml#/components/schemas/Product`.
+///
+/// Nullability note: only `id` and `name` are required. Under sparse
+/// fieldsets (`fields=…`) the server omits every other attribute —
+/// verified live 2026-12-05, where `GET /products?fields=name` returned
+/// only `{id, name}` — while `Product.ts` describes full responses only.
 @Freezed(fromJson: true, toJson: true, makeCollectionsUnmodifiable: false)
 abstract class Product with _$Product {
   const Product._();
@@ -13,25 +18,25 @@ abstract class Product with _$Product {
   const factory Product({
     required String id,
     required String name,
-    required String slug,
+    String? slug,
     String? metaTitle,
     String? metaDescription,
     String? metaKeywords,
-    required int variantCount,
+    int? variantCount,
     String? availableOn,
     String? preorderShipsAt,
-    required bool purchasable,
-    required bool preorder,
-    required bool inStock,
-    required bool backorderable,
-    required bool available,
+    bool? purchasable,
+    bool? preorder,
+    bool? inStock,
+    bool? backorderable,
+    bool? available,
     String? description,
     String? descriptionHtml,
-    required String defaultVariantId,
+    String? defaultVariantId,
     String? buyBoxVariantId,
     String? thumbnailUrl,
-    required List<String> tags,
-    required Price price,
+    List<String>? tags,
+    Price? price,
     Price? originalPrice,
     String? sellerId,
     Seller? seller,
@@ -59,8 +64,12 @@ abstract class Product with _$Product {
   String get name;
 
   /// URL slug (used by `products.get` in place of the id).
+  ///
+  /// Nullable: omitted by the server under sparse fieldsets
+  /// (`GET /products?fields=name`, verified live 2026-12-05); `Product.ts`
+  /// declares it required for full responses.
   @override
-  String get slug;
+  String? get slug;
 
   /// SEO title override, when set.
   @override
@@ -74,9 +83,13 @@ abstract class Product with _$Product {
   @override
   String? get metaKeywords;
 
-  /// Number of variants.
+  /// Number of variants, when reported.
+  ///
+  /// Nullable: under sparse fieldsets (`fields=…`) the server omits every
+  /// non-requested attribute — verified live 2026-12-05, where
+  /// `GET /products?fields=name` returned only `{id, name}`.
   @override
-  int get variantCount;
+  int? get variantCount;
 
   /// Availability date, when set.
   @override
@@ -86,25 +99,35 @@ abstract class Product with _$Product {
   @override
   String? get preorderShipsAt;
 
-  /// Whether the product can currently be purchased.
+  /// Whether the product can currently be purchased, when reported.
+  ///
+  /// Nullable under sparse fieldsets (see [variantCount]).
   @override
-  bool get purchasable;
+  bool? get purchasable;
 
-  /// Whether the product is a preorder.
+  /// Whether the product is a preorder, when reported.
+  ///
+  /// Nullable under sparse fieldsets (see [variantCount]).
   @override
-  bool get preorder;
+  bool? get preorder;
 
-  /// Whether the product is in stock.
+  /// Whether the product is in stock, when reported.
+  ///
+  /// Nullable under sparse fieldsets (see [variantCount]).
   @override
-  bool get inStock;
+  bool? get inStock;
 
-  /// Whether the product can be backordered.
+  /// Whether the product can be backordered, when reported.
+  ///
+  /// Nullable under sparse fieldsets (see [variantCount]).
   @override
-  bool get backorderable;
+  bool? get backorderable;
 
-  /// Whether the product is available.
+  /// Whether the product is available, when reported.
+  ///
+  /// Nullable under sparse fieldsets (see [variantCount]).
   @override
-  bool get available;
+  bool? get available;
 
   /// Plain-text description, when set.
   @override
@@ -114,9 +137,11 @@ abstract class Product with _$Product {
   @override
   String? get descriptionHtml;
 
-  /// Default variant id.
+  /// Default variant id, when reported.
+  ///
+  /// Nullable under sparse fieldsets (see [variantCount]).
   @override
-  String get defaultVariantId;
+  String? get defaultVariantId;
 
   /// Buy-box variant id, when set.
   @override
@@ -126,13 +151,17 @@ abstract class Product with _$Product {
   @override
   String? get thumbnailUrl;
 
-  /// Merchant-defined tags.
+  /// Merchant-defined tags, when reported.
+  ///
+  /// Nullable under sparse fieldsets (see [variantCount]).
   @override
-  List<String> get tags;
+  List<String>? get tags;
 
-  /// Current price.
+  /// Current price, when reported.
+  ///
+  /// Nullable under sparse fieldsets (see [variantCount]).
   @override
-  Price get price;
+  Price? get price;
 
   /// Price before applying price lists, when reported by Spree.
   ///
@@ -185,10 +214,14 @@ abstract class Product with _$Product {
   PriceHistory? get priorPrice;
 
   /// Whether the product has an effective compare-at price.
-  bool get isOnSale => price.compareAtAmountOrNull != null;
+  bool get isOnSale => price?.compareAtAmountOrNull != null;
 
   /// Discount percentage based on the effective compare-at price.
   int? get discountPercent {
+    final price = this.price;
+    if (price == null) {
+      return null;
+    }
     final amountText = price.amount;
     final compareAtText = price.compareAtAmountOrNull;
     if (amountText == null || compareAtText == null) {

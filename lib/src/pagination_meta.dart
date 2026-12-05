@@ -12,7 +12,12 @@ class PaginationMeta {
   /// Requested page size.
   final int? limit;
 
-  /// Number of items on this page.
+  /// Total number of matching items across all pages.
+  ///
+  /// Not the number of items on the current page — verified live
+  /// 2026-12-05: a request with `limit=2` returned `count: 37`,
+  /// `pages: 19`, `from: 1`, `to: 2`. Items on the current page is
+  /// `PaginatedResponse.data.length`.
   final int? count;
 
   /// Total number of pages.
@@ -46,6 +51,8 @@ class PaginationMeta {
   });
 
   /// Alias matching the architecture sketch spelling.
+  ///
+  /// Same total-across-pages semantics as [count].
   int? get totalCount => count;
 
   /// Alias matching the architecture sketch spelling.

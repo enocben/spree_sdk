@@ -12,7 +12,7 @@ abstract class ProductFiltersResponse with _$ProductFiltersResponse {
   /// Creates a filters response.
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
   const factory ProductFiltersResponse({
-    required String id,
+    String? id,
     required String defaultSort,
     required int totalCount,
     @JsonKey(fromJson: _productFiltersFromJson, toJson: _productFiltersToJson)
@@ -25,8 +25,13 @@ abstract class ProductFiltersResponse with _$ProductFiltersResponse {
       _$ProductFiltersResponseFromJson(json);
 
   /// Response id.
+  ///
+  /// Nullable: the live server (`GET /products/filters`, verified live
+  /// 2026-12-05) sends `id = null` although `ProductFilters.ts` and
+  /// `store.yaml` declare it required. `defaultSort` and `totalCount` were
+  /// present in the same live response and stay required.
   @override
-  String get id;
+  String? get id;
 
   /// Default sort key.
   @override

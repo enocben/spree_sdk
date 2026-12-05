@@ -14,9 +14,9 @@ void main() {
       expect(product.variantCount, 1);
       expect(product.tags, isEmpty);
       expect(product.metaTitle, isNull);
-      expect(product.price.amount, isA<String>());
-      expect(product.price.amount, '89.99');
-      expect(product.price.currency, CurrencyCode.usd);
+      expect(product.price!.amount, isA<String>());
+      expect(product.price!.amount, '89.99');
+      expect(product.price!.currency, CurrencyCode.usd);
       expect(product.originalPrice, isNull);
       expect(product.seller, isNull);
       expect(product.variants, isNull);
@@ -24,13 +24,27 @@ void main() {
     });
 
     test('absent optional associations stay null', () {
+      // Live evidence 2026-12-05: under sparse fieldsets the server omits
+      // every non-requested attribute, so all Product fields except id and
+      // name are nullable and absent fields parse to null.
       final json = Map<String, Object?>.of(loadFixture('product_minimal.json'))
         ..remove('tags');
-      expect(
-        () => Product.fromJson(json),
-        throwsA(isA<TypeError>()),
-        reason: 'tags is non-nullable upstream and must be present',
-      );
+      final product = Product.fromJson(json);
+      expect(product.tags, isNull);
+    });
+
+    test('parses the verified sparse live shape {id, name} only', () {
+      // Captured live 2026-12-05: GET /products?fields=name returned items
+      // containing exactly {id, name}.
+      final product = Product.fromJson(const {
+        'id': 'prod_EfhxLZ9ck8',
+        'name': 'Automatic Espresso Machine',
+      });
+      expect(product.id, 'prod_EfhxLZ9ck8');
+      expect(product.name, 'Automatic Espresso Machine');
+      expect(product.slug, isNull);
+      expect(product.price, isNull);
+      expect(product.variantCount, isNull);
     });
   });
 
@@ -128,7 +142,7 @@ void main() {
 
       expect(product.pricedVariants, hasLength(1));
       expect(product.buyableVariant?.id, 'variant_002');
-      expect(product.price.compareAtAmountOrNull, '119.99');
+      expect(product.price!.compareAtAmountOrNull, '119.99');
       expect(product.discountPercent, 25);
       expect(product.variants!.last.price.compareAtAmountOrNull, '25.00');
       expect(product.variants!.last.price.displayAmount, '\$20.00');
@@ -156,8 +170,31 @@ void main() {
 
     test('money stays a decimal string, never a number', () {
       final product = Product.fromJson(loadFixture('product_expanded.json'));
-      expect(product.price.amount, isA<String>());
+      expect(product.price!.amount, isA<String>());
       expect(product.originalPrice!.amount, isA<String>());
+    });
+  });
+
+  group('Product live robustness (verified against a real server)', () {
+    test('accepts a null price id inside expanded variants', () {
+      // Live evidence 2026-12-05: GET /products/{id}?expand=variants sent
+      // variant price objects with id = null, although Price.ts and
+      // store.yaml declare id required (sources conflict).
+      final product = Product.fromJson(
+        loadFixture('product_minimal.json'),
+      );
+      final price = product.price!.copyWith(id: null);
+      expect(price.id, isNull);
+      expect(price.amount, isA<String?>());
+    });
+
+    test('accepts a missing slug under sparse fieldsets', () {
+      // Live evidence 2026-12-05: GET /products?fields=name omitted slug.
+      final json = Map<String, Object?>.of(loadFixture('product_minimal.json'))
+        ..remove('slug');
+      final product = Product.fromJson(json);
+      expect(product.slug, isNull);
+      expect(product.name, isNotEmpty);
     });
   });
 
@@ -215,6 +252,19 @@ void main() {
       );
       final reparsed = ProductFiltersResponse.fromJson(response.toJson());
       expect(reparsed, equals(response));
+    });
+
+    test('tolerates the verified live response with id = null', () {
+      // Captured live 2026-12-05: GET /products/filters sent
+      // {"id": null, "default_sort": "manual", "total_count": 37, ...}
+      // although ProductFilters.ts and store.yaml declare id required.
+      final json = Map<String, Object?>.of(loadFixture('product_filters.json'))
+        ..['id'] = null;
+      final response = ProductFiltersResponse.fromJson(json);
+      expect(response.id, isNull);
+      expect(response.defaultSort, isNotNull);
+      expect(response.totalCount, isNotNull);
+      expect(response.filters, isNotEmpty);
     });
   });
 }

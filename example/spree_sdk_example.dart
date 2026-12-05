@@ -10,9 +10,12 @@ Future<void> main() async {
     final products = await client.products.list(limit: 5, sort: '-updated_at');
     print("Fetched ${products.data.length} products:");
     for (final product in products.data) {
+      final price = product.price;
       // ignore: avoid_print
       print(
-        '${product.id}: ${product.name} :${product.price.amount} ${product.price.currency?.value}',
+        '${product.id}: ${product.name} '
+        '${price == null ? 'no price' : price.amount} '
+        '${price?.currency?.value ?? ''}',
       );
     }
   } catch (e) {

@@ -7,7 +7,7 @@ part of '../product.dart';
 // **************************************************************************
 
 _Price _$PriceFromJson(Map<String, dynamic> json) => _Price(
-  id: json['id'] as String,
+  id: json['id'] as String?,
   currency: $enumDecodeNullable(
     _$CurrencyCodeEnumMap,
     json['currency'],
@@ -475,25 +475,27 @@ const _$PurchaseUnitEnumMap = {
 _Product _$ProductFromJson(Map<String, dynamic> json) => _Product(
   id: json['id'] as String,
   name: json['name'] as String,
-  slug: json['slug'] as String,
+  slug: json['slug'] as String?,
   metaTitle: json['meta_title'] as String?,
   metaDescription: json['meta_description'] as String?,
   metaKeywords: json['meta_keywords'] as String?,
-  variantCount: (json['variant_count'] as num).toInt(),
+  variantCount: (json['variant_count'] as num?)?.toInt(),
   availableOn: json['available_on'] as String?,
   preorderShipsAt: json['preorder_ships_at'] as String?,
-  purchasable: json['purchasable'] as bool,
-  preorder: json['preorder'] as bool,
-  inStock: json['in_stock'] as bool,
-  backorderable: json['backorderable'] as bool,
-  available: json['available'] as bool,
+  purchasable: json['purchasable'] as bool?,
+  preorder: json['preorder'] as bool?,
+  inStock: json['in_stock'] as bool?,
+  backorderable: json['backorderable'] as bool?,
+  available: json['available'] as bool?,
   description: json['description'] as String?,
   descriptionHtml: json['description_html'] as String?,
-  defaultVariantId: json['default_variant_id'] as String,
+  defaultVariantId: json['default_variant_id'] as String?,
   buyBoxVariantId: json['buy_box_variant_id'] as String?,
   thumbnailUrl: json['thumbnail_url'] as String?,
-  tags: (json['tags'] as List<dynamic>).map((e) => e as String).toList(),
-  price: Price.fromJson(json['price'] as Map<String, dynamic>),
+  tags: (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList(),
+  price: json['price'] == null
+      ? null
+      : Price.fromJson(json['price'] as Map<String, dynamic>),
   originalPrice: json['original_price'] == null
       ? null
       : Price.fromJson(json['original_price'] as Map<String, dynamic>),
@@ -551,7 +553,7 @@ Map<String, dynamic> _$ProductToJson(_Product instance) => <String, dynamic>{
   'buy_box_variant_id': instance.buyBoxVariantId,
   'thumbnail_url': instance.thumbnailUrl,
   'tags': instance.tags,
-  'price': instance.price.toJson(),
+  'price': instance.price?.toJson(),
   'original_price': instance.originalPrice?.toJson(),
   'seller_id': instance.sellerId,
   'seller': instance.seller?.toJson(),
@@ -729,7 +731,7 @@ Map<String, dynamic> _$ProductFilterSortOptionToJson(
 _ProductFiltersResponse _$ProductFiltersResponseFromJson(
   Map<String, dynamic> json,
 ) => _ProductFiltersResponse(
-  id: json['id'] as String,
+  id: json['id'] as String?,
   defaultSort: json['default_sort'] as String,
   totalCount: (json['total_count'] as num).toInt(),
   filters: _productFiltersFromJson(json['filters'] as List),
