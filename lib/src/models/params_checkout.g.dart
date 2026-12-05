@@ -21,11 +21,11 @@ Map<String, dynamic> _$UpdateLineItemParamsToJson(
 
 Map<String, dynamic> _$CreatePaymentParamsToJson(
   _CreatePaymentParams instance,
-) => <String, dynamic>{};
+) => <String, dynamic>{'payment_method_id': ?instance.paymentMethodId};
 
 Map<String, dynamic> _$CreatePaymentSessionParamsToJson(
   _CreatePaymentSessionParams instance,
-) => <String, dynamic>{};
+) => <String, dynamic>{'payment_method_id': ?instance.paymentMethodId};
 
 Map<String, dynamic> _$UpdatePaymentSessionParamsToJson(
   _UpdatePaymentSessionParams instance,
@@ -33,8 +33,10 @@ Map<String, dynamic> _$UpdatePaymentSessionParamsToJson(
 
 Map<String, dynamic> _$CompletePaymentSessionParamsToJson(
   _CompletePaymentSessionParams instance,
-) => <String, dynamic>{};
+) => <String, dynamic>{'session_result': ?instance.sessionResult};
 
 Map<String, dynamic> _$UpdateFulfillmentParamsToJson(
   _UpdateFulfillmentParams instance,
-) => <String, dynamic>{};
+) => <String, dynamic>{
+  'selected_delivery_rate_id': ?instance.selectedDeliveryRateId,
+};

@@ -39,6 +39,9 @@ Map<String, Object?> _session() => <String, Object?>{
   'id': 'ps_001',
   'status': 'pending',
   'payment_method_id': 'pm_stripe',
+  'amount': '29.99',
+  'currency': 'USD',
+  'external_data': <String, Object?>{'client_secret': 'pi_secret_test'},
 };
 
 void main() {
@@ -50,9 +53,7 @@ void main() {
 
       final session = await PaymentSessionsResource(client).create(
         'cart-001',
-        params: const CreatePaymentSessionParams(
-          extra: <String, Object?>{'payment_method_id': 'pm_stripe'},
-        ),
+        params: const CreatePaymentSessionParams(paymentMethodId: 'pm_stripe'),
         options: const RequestOptions(spreeToken: 'guest-token-001'),
       );
 
@@ -75,6 +76,9 @@ void main() {
       );
       expect(session.id, equals('ps_001'));
       expect(session.status?.value, equals('pending'));
+      expect(session.amount, '29.99');
+      expect(session.currency, 'USD');
+      expect(session.externalData?['client_secret'], 'pi_secret_test');
     });
 
     test('get sends GET /payment_sessions/{id}', () async {
@@ -154,13 +158,13 @@ void main() {
         'cart-001',
         'ps_001',
         params: const CompletePaymentSessionParams(
-          extra: <String, Object?>{'token': 'tok_123'},
+          sessionResult: 'provider-ok',
         ),
       );
 
       expect(
         jsonDecode(calls.single.body) as Map<String, Object?>,
-        equals(<String, Object?>{'token': 'tok_123'}),
+        equals(<String, Object?>{'session_result': 'provider-ok'}),
       );
     });
 

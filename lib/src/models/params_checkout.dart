@@ -157,9 +157,9 @@ abstract class UpdateLineItemParams with _$UpdateLineItemParams {
 /// Parameters for `POST /carts/{id}/payments` (direct, non-session methods
 /// such as check or cash on delivery).
 ///
-/// Verified (contract §4, `SRC 747`): `CreatePaymentParams` exists. No body
-/// field is pinned by the research pass, so this class is a verbatim
-/// [extra] passthrough. Do not guess field names here.
+/// Verified (contract §4, `SRC 747`): `CreatePaymentParams` carries
+/// `payment_method_id` (see `.agents/skills/spree-payments/SKILL.md`).
+/// Provider-specific fields remain available through [extra].
 @Freezed(fromJson: false, toJson: false, makeCollectionsUnmodifiable: false)
 abstract class CreatePaymentParams with _$CreatePaymentParams {
   const CreatePaymentParams._();
@@ -172,10 +172,15 @@ abstract class CreatePaymentParams with _$CreatePaymentParams {
     includeIfNull: false,
   )
   const factory CreatePaymentParams({
+    @JsonKey(includeIfNull: false) String? paymentMethodId,
     @JsonKey(includeFromJson: false, includeToJson: false)
     @Default(<String, Object?>{})
     Map<String, Object?> extra,
   }) = _CreatePaymentParams;
+
+  /// Selected payment method, when reported as a payment-method id.
+  @override
+  String? get paymentMethodId;
 
   /// Server fields, forwarded verbatim (see file docs).
   @override
@@ -190,9 +195,9 @@ abstract class CreatePaymentParams with _$CreatePaymentParams {
 
 /// Parameters for `POST /carts/{id}/payment_sessions`.
 ///
-/// Verified (contract §4, `SRC 764`): `CreatePaymentSessionParams` exists
-/// (Stripe-style provider delegation). No body field is pinned by the
-/// research pass, so this class is a verbatim [extra] passthrough.
+/// Verified (contract §4, `SRC 764`): `CreatePaymentSessionParams` carries
+/// `payment_method_id` (see `.agents/skills/spree-payments/SKILL.md`).
+/// Provider-specific fields remain available through [extra].
 @Freezed(fromJson: false, toJson: false, makeCollectionsUnmodifiable: false)
 abstract class CreatePaymentSessionParams with _$CreatePaymentSessionParams {
   const CreatePaymentSessionParams._();
@@ -205,10 +210,15 @@ abstract class CreatePaymentSessionParams with _$CreatePaymentSessionParams {
     includeIfNull: false,
   )
   const factory CreatePaymentSessionParams({
+    @JsonKey(includeIfNull: false) String? paymentMethodId,
     @JsonKey(includeFromJson: false, includeToJson: false)
     @Default(<String, Object?>{})
     Map<String, Object?> extra,
   }) = _CreatePaymentSessionParams;
+
+  /// Selected payment method.
+  @override
+  String? get paymentMethodId;
 
   /// Server fields, forwarded verbatim (see file docs).
   @override
@@ -257,8 +267,8 @@ abstract class UpdatePaymentSessionParams with _$UpdatePaymentSessionParams {
 /// Parameters for `PATCH /carts/{id}/payment_sessions/{id}/complete`.
 ///
 /// Verified (contract §4, `SRC 807`): `CompletePaymentSessionParams?`
-/// exists and is optional (the call may carry no body). No body field is
-/// pinned by the research pass — verbatim [extra] passthrough.
+/// exists and is optional (the call may carry no body). A provider result is
+/// carried in `session_result`; other fields remain available through [extra].
 @Freezed(fromJson: false, toJson: false, makeCollectionsUnmodifiable: false)
 abstract class CompletePaymentSessionParams
     with _$CompletePaymentSessionParams {
@@ -272,10 +282,15 @@ abstract class CompletePaymentSessionParams
     includeIfNull: false,
   )
   const factory CompletePaymentSessionParams({
+    @JsonKey(includeIfNull: false) String? sessionResult,
     @JsonKey(includeFromJson: false, includeToJson: false)
     @Default(<String, Object?>{})
     Map<String, Object?> extra,
   }) = _CompletePaymentSessionParams;
+
+  /// Result returned by the payment provider.
+  @override
+  String? get sessionResult;
 
   /// Server fields, forwarded verbatim (see file docs).
   @override
@@ -293,8 +308,9 @@ abstract class CompletePaymentSessionParams
 /// Parameters for `PATCH /carts/{id}/fulfillments/{id}`.
 ///
 /// Verified (contract §4, `SRC 727`): `UpdateFulfillmentParams` exists and
-/// selects the delivery rate for the fulfillment. The exact body field is
-/// not pinned by the research pass — verbatim [extra] passthrough.
+/// selects the delivery rate with `selected_delivery_rate_id` (see
+/// `.agents/skills/spree-api-v3/SKILL.md`). Other fields remain available
+/// through [extra].
 @Freezed(fromJson: false, toJson: false, makeCollectionsUnmodifiable: false)
 abstract class UpdateFulfillmentParams with _$UpdateFulfillmentParams {
   const UpdateFulfillmentParams._();
@@ -307,10 +323,15 @@ abstract class UpdateFulfillmentParams with _$UpdateFulfillmentParams {
     includeIfNull: false,
   )
   const factory UpdateFulfillmentParams({
+    @JsonKey(includeIfNull: false) String? selectedDeliveryRateId,
     @JsonKey(includeFromJson: false, includeToJson: false)
     @Default(<String, Object?>{})
     Map<String, Object?> extra,
   }) = _UpdateFulfillmentParams;
+
+  /// Delivery rate selected for the fulfillment.
+  @override
+  String? get selectedDeliveryRateId;
 
   /// Server fields, forwarded verbatim (see file docs).
   @override

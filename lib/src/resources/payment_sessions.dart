@@ -57,6 +57,23 @@ class PaymentSession {
     return PaymentSessionStatus.fromJson(value);
   }
 
+  /// Session amount as a decimal string.
+  String? get amount => raw['amount'] as String?;
+
+  /// Session currency code.
+  String? get currency => raw['currency'] as String?;
+
+  /// Provider-specific data returned for a client SDK.
+  Map<String, Object?>? get externalData {
+    final Object? value = raw['external_data'];
+    if (value is Map) {
+      return Map<String, Object?>.unmodifiable(
+        Map<String, Object?>.from(value),
+      );
+    }
+    return null;
+  }
+
   /// Serializes this session back to its JSON shape.
   Map<String, Object?> toJson() => Map<String, Object?>.from(raw);
 }

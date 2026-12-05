@@ -74,6 +74,66 @@ void main() {
   });
 
   group('Variant / Price edge cases', () {
+    test('detects compare-at promotions and selects a buyable variant', () {
+      final product = Product.fromJson(
+        Map<String, Object?>.from(loadFixture('product_expanded.json'))
+          ..addAll(<String, Object?>{
+            'buy_box_variant_id': 'variant_002',
+            'variants': <Object?>[
+              <String, Object?>{
+                'id': 'variant_001',
+                'product_id': 'prod_test',
+                'options_text': 'Small',
+                'track_inventory': false,
+                'media_count': 0,
+                'purchasable': false,
+                'in_stock': false,
+                'backorderable': false,
+                'preorder': false,
+                'weight_unit': 'kg',
+                'dimensions_unit': 'cm',
+                'minimum_order_quantity': 1,
+                'order_multiple': 1,
+                'purchase_unit': 'unit',
+                'price': <String, Object?>{'id': 'price_001', 'amount': null},
+                'option_values': <Object?>[],
+              },
+              <String, Object?>{
+                'id': 'variant_002',
+                'product_id': 'prod_test',
+                'options_text': 'Large',
+                'track_inventory': false,
+                'media_count': 0,
+                'purchasable': true,
+                'in_stock': true,
+                'backorderable': false,
+                'preorder': false,
+                'weight_unit': 'kg',
+                'dimensions_unit': 'cm',
+                'minimum_order_quantity': 1,
+                'order_multiple': 1,
+                'purchase_unit': 'unit',
+                'price': <String, Object?>{
+                  'id': 'price_002',
+                  'amount': '20.00',
+                  'compare_at_amount': '25.00',
+                  'display_amount': '\$20.00',
+                  'display_compare_at_amount': '\$25.00',
+                },
+                'option_values': <Object?>[],
+              },
+            ],
+          }),
+      );
+
+      expect(product.pricedVariants, hasLength(1));
+      expect(product.buyableVariant?.id, 'variant_002');
+      expect(product.price.compareAtAmountOrNull, '119.99');
+      expect(product.discountPercent, 25);
+      expect(product.variants!.last.price.compareAtAmountOrNull, '25.00');
+      expect(product.variants!.last.price.displayAmount, '\$20.00');
+    });
+
     test('unknown units and purchase unit fall back safely', () {
       final json =
           Map<String, Object?>.of(

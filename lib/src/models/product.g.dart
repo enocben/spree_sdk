@@ -14,7 +14,9 @@ _Price _$PriceFromJson(Map<String, dynamic> json) => _Price(
     unknownValue: CurrencyCode.unknown,
   ),
   amount: json['amount'] as String?,
+  displayAmount: json['display_amount'] as String?,
   compareAtAmount: json['compare_at_amount'] as String?,
+  displayCompareAtAmount: json['display_compare_at_amount'] as String?,
   priceListId: json['price_list_id'] as String?,
 );
 
@@ -22,7 +24,9 @@ Map<String, dynamic> _$PriceToJson(_Price instance) => <String, dynamic>{
   'id': instance.id,
   'currency': instance.currency?.toJson(),
   'amount': instance.amount,
+  'display_amount': instance.displayAmount,
   'compare_at_amount': instance.compareAtAmount,
+  'display_compare_at_amount': instance.displayCompareAtAmount,
   'price_list_id': instance.priceListId,
 };
 

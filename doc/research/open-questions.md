@@ -71,7 +71,7 @@ probe a test server for 401/403 behavior before finalizing the Dart auth contrac
 
 - JWT / refresh-token lifetimes and rotation windows (not found in sources).
 - Full field lists for `RegisterParams`, `UpdateCartParams`, `AddLineItemParams`,
-  payment-session/setup-session params, claim/return create bodies, company params
+  payment-session update/setup-session params, claim/return create bodies, company params
   (names verified; complete schemas require reading `types/params/*.ts` + SPEC
   schemas — architect/implementation task with the same no-invention rule).
 - `ProductFiltersResponse` shape; `Channel`/`Store`/`Market` full attribute lists.

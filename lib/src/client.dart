@@ -55,6 +55,9 @@ class SpreeConfig {
   final String? country;
   final String? channel;
 
+  /// Optional application User-Agent sent by the HTTP transport.
+  final String? userAgent;
+
   /// Client-side timeout applied to each request (never infinite).
   final Duration timeout;
 
@@ -70,6 +73,7 @@ class SpreeConfig {
     this.currency,
     this.country,
     this.channel,
+    this.userAgent,
     this.timeout = const Duration(seconds: 30),
     this.maxRedirects = 5,
   }) : baseUrl = HttpTransport.normalizeBaseUrl(baseUrl),
@@ -129,6 +133,7 @@ class SpreeClient {
     String? currency,
     String? country,
     String? channel,
+    String? userAgent,
     Duration timeout = const Duration(seconds: 30),
     int maxRedirects = 5,
     http.Client? httpClient,
@@ -143,6 +148,7 @@ class SpreeClient {
          currency: currency,
          country: country,
          channel: channel,
+         userAgent: userAgent,
          timeout: timeout,
          maxRedirects: maxRedirects,
        ) {
@@ -151,6 +157,7 @@ class SpreeClient {
       baseUrl: config.baseUrl,
       timeout: config.timeout,
       maxRedirects: config.maxRedirects,
+      userAgent: config.userAgent,
     );
     _transport = RetryingTransport(inner: _httpTransport, config: config.retry);
   }

@@ -36,11 +36,15 @@ class HttpTransport implements SpreeTransport {
   /// Maximum redirects followed per attempt.
   final int maxRedirects;
 
+  /// Optional application User-Agent.
+  final String? userAgent;
+
   HttpTransport({
     http.Client? client,
     required Uri baseUrl,
     this.timeout = const Duration(seconds: 30),
     this.maxRedirects = 5,
+    this.userAgent,
   }) : _client = client ?? http.Client(),
        _ownsClient = client == null,
        baseUrl = normalizeBaseUrl(baseUrl) {
@@ -111,6 +115,9 @@ class HttpTransport implements SpreeTransport {
     var uri = buildStoreUri(baseUrl, request.path, request.query);
     var method = request.method.toUpperCase();
     var headers = Map<String, String>.from(request.headers);
+    if (userAgent != null && userAgent!.trim().isNotEmpty) {
+      headers.putIfAbsent('user-agent', () => userAgent!.trim());
+    }
     Object? body = request.body;
     var redirectCount = 0;
 

@@ -819,7 +819,7 @@ as Map<String, Object?>,
 /// @nodoc
 mixin _$CreatePaymentParams {
 
-@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> get extra;
+@JsonKey(includeIfNull: false) String? get paymentMethodId;@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> get extra;
 /// Create a copy of CreatePaymentParams
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -831,20 +831,20 @@ $CreatePaymentParamsCopyWith<CreatePaymentParams> get copyWith => _$CreatePaymen
 @override
 bool operator ==(Object other) {
   final _this = this as CreatePaymentParams;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreatePaymentParams&&const DeepCollectionEquality().equals(other.extra, _this.extra));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreatePaymentParams&&(identical(other.paymentMethodId, _this.paymentMethodId) || other.paymentMethodId == _this.paymentMethodId)&&const DeepCollectionEquality().equals(other.extra, _this.extra));
 }
 
 
 @override
 int get hashCode {
   final _this = this as CreatePaymentParams;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.extra));
+  return Object.hash(runtimeType,_this.paymentMethodId,const DeepCollectionEquality().hash(_this.extra));
 }
 
 @override
 String toString() {
   final _this = this as CreatePaymentParams;
-  return 'CreatePaymentParams(extra: ${_this.extra})';
+  return 'CreatePaymentParams(paymentMethodId: ${_this.paymentMethodId}, extra: ${_this.extra})';
 }
 
 
@@ -855,7 +855,7 @@ abstract mixin class $CreatePaymentParamsCopyWith<$Res>  {
   factory $CreatePaymentParamsCopyWith(CreatePaymentParams value, $Res Function(CreatePaymentParams) _then) = _$CreatePaymentParamsCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> extra
+@JsonKey(includeIfNull: false) String? paymentMethodId,@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> extra
 });
 
 
@@ -872,9 +872,10 @@ class _$CreatePaymentParamsCopyWithImpl<$Res>
 
 /// Create a copy of CreatePaymentParams
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? extra = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? paymentMethodId = freezed,Object? extra = null,}) {
   return _then(CreatePaymentParams(
-extra: null == extra ? _self.extra : extra // ignore: cast_nullable_to_non_nullable
+paymentMethodId: freezed == paymentMethodId ? _self.paymentMethodId : paymentMethodId // ignore: cast_nullable_to_non_nullable
+as String?,extra: null == extra ? _self.extra : extra // ignore: cast_nullable_to_non_nullable
 as Map<String, Object?>,
   ));
 }
@@ -960,10 +961,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeIfNull: false)  String? paymentMethodId, @JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CreatePaymentParams() when $default != null:
-return $default(_that.extra);case _:
+return $default(_that.paymentMethodId,_that.extra);case _:
   return orElse();
 
 }
@@ -981,10 +982,10 @@ return $default(_that.extra);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeIfNull: false)  String? paymentMethodId, @JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)  $default,) {final _that = this;
 switch (_that) {
 case _CreatePaymentParams():
-return $default(_that.extra);case _:
+return $default(_that.paymentMethodId,_that.extra);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1001,10 +1002,10 @@ return $default(_that.extra);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeIfNull: false)  String? paymentMethodId, @JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)?  $default,) {final _that = this;
 switch (_that) {
 case _CreatePaymentParams() when $default != null:
-return $default(_that.extra);case _:
+return $default(_that.paymentMethodId,_that.extra);case _:
   return null;
 
 }
@@ -1016,9 +1017,10 @@ return $default(_that.extra);case _:
 
 @JsonSerializable(createFactory: false, fieldRename: FieldRename.snake, explicitToJson: true, includeIfNull: false)
 class _CreatePaymentParams extends CreatePaymentParams {
-  const _CreatePaymentParams({@JsonKey(includeFromJson: false, includeToJson: false) this.extra = const <String, Object?>{}}): super._();
+  const _CreatePaymentParams({@JsonKey(includeIfNull: false) this.paymentMethodId, @JsonKey(includeFromJson: false, includeToJson: false) this.extra = const <String, Object?>{}}): super._();
   
 
+@override@JsonKey(includeIfNull: false) final  String? paymentMethodId;
 @override@JsonKey(includeFromJson: false, includeToJson: false) final  Map<String, Object?> extra;
 
 /// Create a copy of CreatePaymentParams
@@ -1031,18 +1033,18 @@ _$CreatePaymentParamsCopyWith<_CreatePaymentParams> get copyWith => __$CreatePay
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreatePaymentParams&&const DeepCollectionEquality().equals(other.extra, extra));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreatePaymentParams&&(identical(other.paymentMethodId, paymentMethodId) || other.paymentMethodId == paymentMethodId)&&const DeepCollectionEquality().equals(other.extra, extra));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(extra));
+    return Object.hash(runtimeType,paymentMethodId,const DeepCollectionEquality().hash(extra));
 }
 
 @override
 String toString() {
-    return 'CreatePaymentParams(extra: $extra)';
+    return 'CreatePaymentParams(paymentMethodId: $paymentMethodId, extra: $extra)';
 }
 
 
@@ -1053,7 +1055,7 @@ abstract mixin class _$CreatePaymentParamsCopyWith<$Res> implements $CreatePayme
   factory _$CreatePaymentParamsCopyWith(_CreatePaymentParams value, $Res Function(_CreatePaymentParams) _then) = __$CreatePaymentParamsCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> extra
+@JsonKey(includeIfNull: false) String? paymentMethodId,@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> extra
 });
 
 
@@ -1070,9 +1072,10 @@ class __$CreatePaymentParamsCopyWithImpl<$Res>
 
 /// Create a copy of CreatePaymentParams
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? extra = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? paymentMethodId = freezed,Object? extra = null,}) {
   return _then(_CreatePaymentParams(
-extra: null == extra ? _self.extra : extra // ignore: cast_nullable_to_non_nullable
+paymentMethodId: freezed == paymentMethodId ? _self.paymentMethodId : paymentMethodId // ignore: cast_nullable_to_non_nullable
+as String?,extra: null == extra ? _self.extra : extra // ignore: cast_nullable_to_non_nullable
 as Map<String, Object?>,
   ));
 }
@@ -1083,7 +1086,7 @@ as Map<String, Object?>,
 /// @nodoc
 mixin _$CreatePaymentSessionParams {
 
-@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> get extra;
+@JsonKey(includeIfNull: false) String? get paymentMethodId;@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> get extra;
 /// Create a copy of CreatePaymentSessionParams
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1095,20 +1098,20 @@ $CreatePaymentSessionParamsCopyWith<CreatePaymentSessionParams> get copyWith => 
 @override
 bool operator ==(Object other) {
   final _this = this as CreatePaymentSessionParams;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreatePaymentSessionParams&&const DeepCollectionEquality().equals(other.extra, _this.extra));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreatePaymentSessionParams&&(identical(other.paymentMethodId, _this.paymentMethodId) || other.paymentMethodId == _this.paymentMethodId)&&const DeepCollectionEquality().equals(other.extra, _this.extra));
 }
 
 
 @override
 int get hashCode {
   final _this = this as CreatePaymentSessionParams;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.extra));
+  return Object.hash(runtimeType,_this.paymentMethodId,const DeepCollectionEquality().hash(_this.extra));
 }
 
 @override
 String toString() {
   final _this = this as CreatePaymentSessionParams;
-  return 'CreatePaymentSessionParams(extra: ${_this.extra})';
+  return 'CreatePaymentSessionParams(paymentMethodId: ${_this.paymentMethodId}, extra: ${_this.extra})';
 }
 
 
@@ -1119,7 +1122,7 @@ abstract mixin class $CreatePaymentSessionParamsCopyWith<$Res>  {
   factory $CreatePaymentSessionParamsCopyWith(CreatePaymentSessionParams value, $Res Function(CreatePaymentSessionParams) _then) = _$CreatePaymentSessionParamsCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> extra
+@JsonKey(includeIfNull: false) String? paymentMethodId,@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> extra
 });
 
 
@@ -1136,9 +1139,10 @@ class _$CreatePaymentSessionParamsCopyWithImpl<$Res>
 
 /// Create a copy of CreatePaymentSessionParams
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? extra = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? paymentMethodId = freezed,Object? extra = null,}) {
   return _then(CreatePaymentSessionParams(
-extra: null == extra ? _self.extra : extra // ignore: cast_nullable_to_non_nullable
+paymentMethodId: freezed == paymentMethodId ? _self.paymentMethodId : paymentMethodId // ignore: cast_nullable_to_non_nullable
+as String?,extra: null == extra ? _self.extra : extra // ignore: cast_nullable_to_non_nullable
 as Map<String, Object?>,
   ));
 }
@@ -1224,10 +1228,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeIfNull: false)  String? paymentMethodId, @JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CreatePaymentSessionParams() when $default != null:
-return $default(_that.extra);case _:
+return $default(_that.paymentMethodId,_that.extra);case _:
   return orElse();
 
 }
@@ -1245,10 +1249,10 @@ return $default(_that.extra);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeIfNull: false)  String? paymentMethodId, @JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)  $default,) {final _that = this;
 switch (_that) {
 case _CreatePaymentSessionParams():
-return $default(_that.extra);case _:
+return $default(_that.paymentMethodId,_that.extra);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1265,10 +1269,10 @@ return $default(_that.extra);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeIfNull: false)  String? paymentMethodId, @JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)?  $default,) {final _that = this;
 switch (_that) {
 case _CreatePaymentSessionParams() when $default != null:
-return $default(_that.extra);case _:
+return $default(_that.paymentMethodId,_that.extra);case _:
   return null;
 
 }
@@ -1280,9 +1284,10 @@ return $default(_that.extra);case _:
 
 @JsonSerializable(createFactory: false, fieldRename: FieldRename.snake, explicitToJson: true, includeIfNull: false)
 class _CreatePaymentSessionParams extends CreatePaymentSessionParams {
-  const _CreatePaymentSessionParams({@JsonKey(includeFromJson: false, includeToJson: false) this.extra = const <String, Object?>{}}): super._();
+  const _CreatePaymentSessionParams({@JsonKey(includeIfNull: false) this.paymentMethodId, @JsonKey(includeFromJson: false, includeToJson: false) this.extra = const <String, Object?>{}}): super._();
   
 
+@override@JsonKey(includeIfNull: false) final  String? paymentMethodId;
 @override@JsonKey(includeFromJson: false, includeToJson: false) final  Map<String, Object?> extra;
 
 /// Create a copy of CreatePaymentSessionParams
@@ -1295,18 +1300,18 @@ _$CreatePaymentSessionParamsCopyWith<_CreatePaymentSessionParams> get copyWith =
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreatePaymentSessionParams&&const DeepCollectionEquality().equals(other.extra, extra));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreatePaymentSessionParams&&(identical(other.paymentMethodId, paymentMethodId) || other.paymentMethodId == paymentMethodId)&&const DeepCollectionEquality().equals(other.extra, extra));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(extra));
+    return Object.hash(runtimeType,paymentMethodId,const DeepCollectionEquality().hash(extra));
 }
 
 @override
 String toString() {
-    return 'CreatePaymentSessionParams(extra: $extra)';
+    return 'CreatePaymentSessionParams(paymentMethodId: $paymentMethodId, extra: $extra)';
 }
 
 
@@ -1317,7 +1322,7 @@ abstract mixin class _$CreatePaymentSessionParamsCopyWith<$Res> implements $Crea
   factory _$CreatePaymentSessionParamsCopyWith(_CreatePaymentSessionParams value, $Res Function(_CreatePaymentSessionParams) _then) = __$CreatePaymentSessionParamsCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> extra
+@JsonKey(includeIfNull: false) String? paymentMethodId,@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> extra
 });
 
 
@@ -1334,9 +1339,10 @@ class __$CreatePaymentSessionParamsCopyWithImpl<$Res>
 
 /// Create a copy of CreatePaymentSessionParams
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? extra = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? paymentMethodId = freezed,Object? extra = null,}) {
   return _then(_CreatePaymentSessionParams(
-extra: null == extra ? _self.extra : extra // ignore: cast_nullable_to_non_nullable
+paymentMethodId: freezed == paymentMethodId ? _self.paymentMethodId : paymentMethodId // ignore: cast_nullable_to_non_nullable
+as String?,extra: null == extra ? _self.extra : extra // ignore: cast_nullable_to_non_nullable
 as Map<String, Object?>,
   ));
 }
@@ -1611,7 +1617,7 @@ as Map<String, Object?>,
 /// @nodoc
 mixin _$CompletePaymentSessionParams {
 
-@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> get extra;
+@JsonKey(includeIfNull: false) String? get sessionResult;@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> get extra;
 /// Create a copy of CompletePaymentSessionParams
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1623,20 +1629,20 @@ $CompletePaymentSessionParamsCopyWith<CompletePaymentSessionParams> get copyWith
 @override
 bool operator ==(Object other) {
   final _this = this as CompletePaymentSessionParams;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CompletePaymentSessionParams&&const DeepCollectionEquality().equals(other.extra, _this.extra));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CompletePaymentSessionParams&&(identical(other.sessionResult, _this.sessionResult) || other.sessionResult == _this.sessionResult)&&const DeepCollectionEquality().equals(other.extra, _this.extra));
 }
 
 
 @override
 int get hashCode {
   final _this = this as CompletePaymentSessionParams;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.extra));
+  return Object.hash(runtimeType,_this.sessionResult,const DeepCollectionEquality().hash(_this.extra));
 }
 
 @override
 String toString() {
   final _this = this as CompletePaymentSessionParams;
-  return 'CompletePaymentSessionParams(extra: ${_this.extra})';
+  return 'CompletePaymentSessionParams(sessionResult: ${_this.sessionResult}, extra: ${_this.extra})';
 }
 
 
@@ -1647,7 +1653,7 @@ abstract mixin class $CompletePaymentSessionParamsCopyWith<$Res>  {
   factory $CompletePaymentSessionParamsCopyWith(CompletePaymentSessionParams value, $Res Function(CompletePaymentSessionParams) _then) = _$CompletePaymentSessionParamsCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> extra
+@JsonKey(includeIfNull: false) String? sessionResult,@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> extra
 });
 
 
@@ -1664,9 +1670,10 @@ class _$CompletePaymentSessionParamsCopyWithImpl<$Res>
 
 /// Create a copy of CompletePaymentSessionParams
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? extra = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? sessionResult = freezed,Object? extra = null,}) {
   return _then(CompletePaymentSessionParams(
-extra: null == extra ? _self.extra : extra // ignore: cast_nullable_to_non_nullable
+sessionResult: freezed == sessionResult ? _self.sessionResult : sessionResult // ignore: cast_nullable_to_non_nullable
+as String?,extra: null == extra ? _self.extra : extra // ignore: cast_nullable_to_non_nullable
 as Map<String, Object?>,
   ));
 }
@@ -1752,10 +1759,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeIfNull: false)  String? sessionResult, @JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CompletePaymentSessionParams() when $default != null:
-return $default(_that.extra);case _:
+return $default(_that.sessionResult,_that.extra);case _:
   return orElse();
 
 }
@@ -1773,10 +1780,10 @@ return $default(_that.extra);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeIfNull: false)  String? sessionResult, @JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)  $default,) {final _that = this;
 switch (_that) {
 case _CompletePaymentSessionParams():
-return $default(_that.extra);case _:
+return $default(_that.sessionResult,_that.extra);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1793,10 +1800,10 @@ return $default(_that.extra);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeIfNull: false)  String? sessionResult, @JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)?  $default,) {final _that = this;
 switch (_that) {
 case _CompletePaymentSessionParams() when $default != null:
-return $default(_that.extra);case _:
+return $default(_that.sessionResult,_that.extra);case _:
   return null;
 
 }
@@ -1808,9 +1815,10 @@ return $default(_that.extra);case _:
 
 @JsonSerializable(createFactory: false, fieldRename: FieldRename.snake, explicitToJson: true, includeIfNull: false)
 class _CompletePaymentSessionParams extends CompletePaymentSessionParams {
-  const _CompletePaymentSessionParams({@JsonKey(includeFromJson: false, includeToJson: false) this.extra = const <String, Object?>{}}): super._();
+  const _CompletePaymentSessionParams({@JsonKey(includeIfNull: false) this.sessionResult, @JsonKey(includeFromJson: false, includeToJson: false) this.extra = const <String, Object?>{}}): super._();
   
 
+@override@JsonKey(includeIfNull: false) final  String? sessionResult;
 @override@JsonKey(includeFromJson: false, includeToJson: false) final  Map<String, Object?> extra;
 
 /// Create a copy of CompletePaymentSessionParams
@@ -1823,18 +1831,18 @@ _$CompletePaymentSessionParamsCopyWith<_CompletePaymentSessionParams> get copyWi
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CompletePaymentSessionParams&&const DeepCollectionEquality().equals(other.extra, extra));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CompletePaymentSessionParams&&(identical(other.sessionResult, sessionResult) || other.sessionResult == sessionResult)&&const DeepCollectionEquality().equals(other.extra, extra));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(extra));
+    return Object.hash(runtimeType,sessionResult,const DeepCollectionEquality().hash(extra));
 }
 
 @override
 String toString() {
-    return 'CompletePaymentSessionParams(extra: $extra)';
+    return 'CompletePaymentSessionParams(sessionResult: $sessionResult, extra: $extra)';
 }
 
 
@@ -1845,7 +1853,7 @@ abstract mixin class _$CompletePaymentSessionParamsCopyWith<$Res> implements $Co
   factory _$CompletePaymentSessionParamsCopyWith(_CompletePaymentSessionParams value, $Res Function(_CompletePaymentSessionParams) _then) = __$CompletePaymentSessionParamsCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> extra
+@JsonKey(includeIfNull: false) String? sessionResult,@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> extra
 });
 
 
@@ -1862,9 +1870,10 @@ class __$CompletePaymentSessionParamsCopyWithImpl<$Res>
 
 /// Create a copy of CompletePaymentSessionParams
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? extra = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? sessionResult = freezed,Object? extra = null,}) {
   return _then(_CompletePaymentSessionParams(
-extra: null == extra ? _self.extra : extra // ignore: cast_nullable_to_non_nullable
+sessionResult: freezed == sessionResult ? _self.sessionResult : sessionResult // ignore: cast_nullable_to_non_nullable
+as String?,extra: null == extra ? _self.extra : extra // ignore: cast_nullable_to_non_nullable
 as Map<String, Object?>,
   ));
 }
@@ -1875,7 +1884,7 @@ as Map<String, Object?>,
 /// @nodoc
 mixin _$UpdateFulfillmentParams {
 
-@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> get extra;
+@JsonKey(includeIfNull: false) String? get selectedDeliveryRateId;@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> get extra;
 /// Create a copy of UpdateFulfillmentParams
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1887,20 +1896,20 @@ $UpdateFulfillmentParamsCopyWith<UpdateFulfillmentParams> get copyWith => _$Upda
 @override
 bool operator ==(Object other) {
   final _this = this as UpdateFulfillmentParams;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateFulfillmentParams&&const DeepCollectionEquality().equals(other.extra, _this.extra));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateFulfillmentParams&&(identical(other.selectedDeliveryRateId, _this.selectedDeliveryRateId) || other.selectedDeliveryRateId == _this.selectedDeliveryRateId)&&const DeepCollectionEquality().equals(other.extra, _this.extra));
 }
 
 
 @override
 int get hashCode {
   final _this = this as UpdateFulfillmentParams;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.extra));
+  return Object.hash(runtimeType,_this.selectedDeliveryRateId,const DeepCollectionEquality().hash(_this.extra));
 }
 
 @override
 String toString() {
   final _this = this as UpdateFulfillmentParams;
-  return 'UpdateFulfillmentParams(extra: ${_this.extra})';
+  return 'UpdateFulfillmentParams(selectedDeliveryRateId: ${_this.selectedDeliveryRateId}, extra: ${_this.extra})';
 }
 
 
@@ -1911,7 +1920,7 @@ abstract mixin class $UpdateFulfillmentParamsCopyWith<$Res>  {
   factory $UpdateFulfillmentParamsCopyWith(UpdateFulfillmentParams value, $Res Function(UpdateFulfillmentParams) _then) = _$UpdateFulfillmentParamsCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> extra
+@JsonKey(includeIfNull: false) String? selectedDeliveryRateId,@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> extra
 });
 
 
@@ -1928,9 +1937,10 @@ class _$UpdateFulfillmentParamsCopyWithImpl<$Res>
 
 /// Create a copy of UpdateFulfillmentParams
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? extra = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? selectedDeliveryRateId = freezed,Object? extra = null,}) {
   return _then(UpdateFulfillmentParams(
-extra: null == extra ? _self.extra : extra // ignore: cast_nullable_to_non_nullable
+selectedDeliveryRateId: freezed == selectedDeliveryRateId ? _self.selectedDeliveryRateId : selectedDeliveryRateId // ignore: cast_nullable_to_non_nullable
+as String?,extra: null == extra ? _self.extra : extra // ignore: cast_nullable_to_non_nullable
 as Map<String, Object?>,
   ));
 }
@@ -2016,10 +2026,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeIfNull: false)  String? selectedDeliveryRateId, @JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UpdateFulfillmentParams() when $default != null:
-return $default(_that.extra);case _:
+return $default(_that.selectedDeliveryRateId,_that.extra);case _:
   return orElse();
 
 }
@@ -2037,10 +2047,10 @@ return $default(_that.extra);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeIfNull: false)  String? selectedDeliveryRateId, @JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)  $default,) {final _that = this;
 switch (_that) {
 case _UpdateFulfillmentParams():
-return $default(_that.extra);case _:
+return $default(_that.selectedDeliveryRateId,_that.extra);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2057,10 +2067,10 @@ return $default(_that.extra);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeIfNull: false)  String? selectedDeliveryRateId, @JsonKey(includeFromJson: false, includeToJson: false)  Map<String, Object?> extra)?  $default,) {final _that = this;
 switch (_that) {
 case _UpdateFulfillmentParams() when $default != null:
-return $default(_that.extra);case _:
+return $default(_that.selectedDeliveryRateId,_that.extra);case _:
   return null;
 
 }
@@ -2072,9 +2082,10 @@ return $default(_that.extra);case _:
 
 @JsonSerializable(createFactory: false, fieldRename: FieldRename.snake, explicitToJson: true, includeIfNull: false)
 class _UpdateFulfillmentParams extends UpdateFulfillmentParams {
-  const _UpdateFulfillmentParams({@JsonKey(includeFromJson: false, includeToJson: false) this.extra = const <String, Object?>{}}): super._();
+  const _UpdateFulfillmentParams({@JsonKey(includeIfNull: false) this.selectedDeliveryRateId, @JsonKey(includeFromJson: false, includeToJson: false) this.extra = const <String, Object?>{}}): super._();
   
 
+@override@JsonKey(includeIfNull: false) final  String? selectedDeliveryRateId;
 @override@JsonKey(includeFromJson: false, includeToJson: false) final  Map<String, Object?> extra;
 
 /// Create a copy of UpdateFulfillmentParams
@@ -2087,18 +2098,18 @@ _$UpdateFulfillmentParamsCopyWith<_UpdateFulfillmentParams> get copyWith => __$U
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdateFulfillmentParams&&const DeepCollectionEquality().equals(other.extra, extra));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdateFulfillmentParams&&(identical(other.selectedDeliveryRateId, selectedDeliveryRateId) || other.selectedDeliveryRateId == selectedDeliveryRateId)&&const DeepCollectionEquality().equals(other.extra, extra));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(extra));
+    return Object.hash(runtimeType,selectedDeliveryRateId,const DeepCollectionEquality().hash(extra));
 }
 
 @override
 String toString() {
-    return 'UpdateFulfillmentParams(extra: $extra)';
+    return 'UpdateFulfillmentParams(selectedDeliveryRateId: $selectedDeliveryRateId, extra: $extra)';
 }
 
 
@@ -2109,7 +2120,7 @@ abstract mixin class _$UpdateFulfillmentParamsCopyWith<$Res> implements $UpdateF
   factory _$UpdateFulfillmentParamsCopyWith(_UpdateFulfillmentParams value, $Res Function(_UpdateFulfillmentParams) _then) = __$UpdateFulfillmentParamsCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> extra
+@JsonKey(includeIfNull: false) String? selectedDeliveryRateId,@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> extra
 });
 
 
@@ -2126,9 +2137,10 @@ class __$UpdateFulfillmentParamsCopyWithImpl<$Res>
 
 /// Create a copy of UpdateFulfillmentParams
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? extra = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? selectedDeliveryRateId = freezed,Object? extra = null,}) {
   return _then(_UpdateFulfillmentParams(
-extra: null == extra ? _self.extra : extra // ignore: cast_nullable_to_non_nullable
+selectedDeliveryRateId: freezed == selectedDeliveryRateId ? _self.selectedDeliveryRateId : selectedDeliveryRateId // ignore: cast_nullable_to_non_nullable
+as String?,extra: null == extra ? _self.extra : extra // ignore: cast_nullable_to_non_nullable
 as Map<String, Object?>,
   ));
 }

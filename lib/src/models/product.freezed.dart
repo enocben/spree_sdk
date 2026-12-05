@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Price {
 
- String get id;@JsonKey(unknownEnumValue: CurrencyCode.unknown) CurrencyCode? get currency; String? get amount; String? get compareAtAmount; String? get priceListId;
+ String get id;@JsonKey(unknownEnumValue: CurrencyCode.unknown) CurrencyCode? get currency; String? get amount; String? get displayAmount; String? get compareAtAmount; String? get displayCompareAtAmount; String? get priceListId;
 /// Create a copy of Price
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $PriceCopyWith<Price> get copyWith => _$PriceCopyWithImpl<Price>(this as Price, 
 @override
 bool operator ==(Object other) {
   final _this = this as Price;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Price&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.currency, _this.currency) || other.currency == _this.currency)&&(identical(other.amount, _this.amount) || other.amount == _this.amount)&&(identical(other.compareAtAmount, _this.compareAtAmount) || other.compareAtAmount == _this.compareAtAmount)&&(identical(other.priceListId, _this.priceListId) || other.priceListId == _this.priceListId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Price&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.currency, _this.currency) || other.currency == _this.currency)&&(identical(other.amount, _this.amount) || other.amount == _this.amount)&&(identical(other.displayAmount, _this.displayAmount) || other.displayAmount == _this.displayAmount)&&(identical(other.compareAtAmount, _this.compareAtAmount) || other.compareAtAmount == _this.compareAtAmount)&&(identical(other.displayCompareAtAmount, _this.displayCompareAtAmount) || other.displayCompareAtAmount == _this.displayCompareAtAmount)&&(identical(other.priceListId, _this.priceListId) || other.priceListId == _this.priceListId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Price;
-  return Object.hash(runtimeType,_this.id,_this.currency,_this.amount,_this.compareAtAmount,_this.priceListId);
+  return Object.hash(runtimeType,_this.id,_this.currency,_this.amount,_this.displayAmount,_this.compareAtAmount,_this.displayCompareAtAmount,_this.priceListId);
 }
 
 @override
 String toString() {
   final _this = this as Price;
-  return 'Price(id: ${_this.id}, currency: ${_this.currency}, amount: ${_this.amount}, compareAtAmount: ${_this.compareAtAmount}, priceListId: ${_this.priceListId})';
+  return 'Price(id: ${_this.id}, currency: ${_this.currency}, amount: ${_this.amount}, displayAmount: ${_this.displayAmount}, compareAtAmount: ${_this.compareAtAmount}, displayCompareAtAmount: ${_this.displayCompareAtAmount}, priceListId: ${_this.priceListId})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $PriceCopyWith<$Res>  {
   factory $PriceCopyWith(Price value, $Res Function(Price) _then) = _$PriceCopyWithImpl;
 @useResult
 $Res call({
- String id,@JsonKey(unknownEnumValue: CurrencyCode.unknown) CurrencyCode? currency, String? amount, String? compareAtAmount, String? priceListId
+ String id,@JsonKey(unknownEnumValue: CurrencyCode.unknown) CurrencyCode? currency, String? amount, String? displayAmount, String? compareAtAmount, String? displayCompareAtAmount, String? priceListId
 });
 
 
@@ -71,12 +71,14 @@ class _$PriceCopyWithImpl<$Res>
 
 /// Create a copy of Price
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? currency = freezed,Object? amount = freezed,Object? compareAtAmount = freezed,Object? priceListId = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? currency = freezed,Object? amount = freezed,Object? displayAmount = freezed,Object? compareAtAmount = freezed,Object? displayCompareAtAmount = freezed,Object? priceListId = freezed,}) {
   return _then(Price(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,currency: freezed == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
 as CurrencyCode?,amount: freezed == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+as String?,displayAmount: freezed == displayAmount ? _self.displayAmount : displayAmount // ignore: cast_nullable_to_non_nullable
 as String?,compareAtAmount: freezed == compareAtAmount ? _self.compareAtAmount : compareAtAmount // ignore: cast_nullable_to_non_nullable
+as String?,displayCompareAtAmount: freezed == displayCompareAtAmount ? _self.displayCompareAtAmount : displayCompareAtAmount // ignore: cast_nullable_to_non_nullable
 as String?,priceListId: freezed == priceListId ? _self.priceListId : priceListId // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -163,10 +165,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(unknownEnumValue: CurrencyCode.unknown)  CurrencyCode? currency,  String? amount,  String? compareAtAmount,  String? priceListId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(unknownEnumValue: CurrencyCode.unknown)  CurrencyCode? currency,  String? amount,  String? displayAmount,  String? compareAtAmount,  String? displayCompareAtAmount,  String? priceListId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Price() when $default != null:
-return $default(_that.id,_that.currency,_that.amount,_that.compareAtAmount,_that.priceListId);case _:
+return $default(_that.id,_that.currency,_that.amount,_that.displayAmount,_that.compareAtAmount,_that.displayCompareAtAmount,_that.priceListId);case _:
   return orElse();
 
 }
@@ -184,10 +186,10 @@ return $default(_that.id,_that.currency,_that.amount,_that.compareAtAmount,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(unknownEnumValue: CurrencyCode.unknown)  CurrencyCode? currency,  String? amount,  String? compareAtAmount,  String? priceListId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(unknownEnumValue: CurrencyCode.unknown)  CurrencyCode? currency,  String? amount,  String? displayAmount,  String? compareAtAmount,  String? displayCompareAtAmount,  String? priceListId)  $default,) {final _that = this;
 switch (_that) {
 case _Price():
-return $default(_that.id,_that.currency,_that.amount,_that.compareAtAmount,_that.priceListId);case _:
+return $default(_that.id,_that.currency,_that.amount,_that.displayAmount,_that.compareAtAmount,_that.displayCompareAtAmount,_that.priceListId);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +206,10 @@ return $default(_that.id,_that.currency,_that.amount,_that.compareAtAmount,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(unknownEnumValue: CurrencyCode.unknown)  CurrencyCode? currency,  String? amount,  String? compareAtAmount,  String? priceListId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(unknownEnumValue: CurrencyCode.unknown)  CurrencyCode? currency,  String? amount,  String? displayAmount,  String? compareAtAmount,  String? displayCompareAtAmount,  String? priceListId)?  $default,) {final _that = this;
 switch (_that) {
 case _Price() when $default != null:
-return $default(_that.id,_that.currency,_that.amount,_that.compareAtAmount,_that.priceListId);case _:
+return $default(_that.id,_that.currency,_that.amount,_that.displayAmount,_that.compareAtAmount,_that.displayCompareAtAmount,_that.priceListId);case _:
   return null;
 
 }
@@ -219,13 +221,15 @@ return $default(_that.id,_that.currency,_that.amount,_that.compareAtAmount,_that
 
 @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
 class _Price extends Price {
-  const _Price({required this.id, @JsonKey(unknownEnumValue: CurrencyCode.unknown) this.currency, this.amount, this.compareAtAmount, this.priceListId}): super._();
+  const _Price({required this.id, @JsonKey(unknownEnumValue: CurrencyCode.unknown) this.currency, this.amount, this.displayAmount, this.compareAtAmount, this.displayCompareAtAmount, this.priceListId}): super._();
   factory _Price.fromJson(Map<String, dynamic> json) => _$PriceFromJson(json);
 
 @override final  String id;
 @override@JsonKey(unknownEnumValue: CurrencyCode.unknown) final  CurrencyCode? currency;
 @override final  String? amount;
+@override final  String? displayAmount;
 @override final  String? compareAtAmount;
+@override final  String? displayCompareAtAmount;
 @override final  String? priceListId;
 
 /// Create a copy of Price
@@ -241,18 +245,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Price&&(identical(other.id, id) || other.id == id)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.compareAtAmount, compareAtAmount) || other.compareAtAmount == compareAtAmount)&&(identical(other.priceListId, priceListId) || other.priceListId == priceListId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Price&&(identical(other.id, id) || other.id == id)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.displayAmount, displayAmount) || other.displayAmount == displayAmount)&&(identical(other.compareAtAmount, compareAtAmount) || other.compareAtAmount == compareAtAmount)&&(identical(other.displayCompareAtAmount, displayCompareAtAmount) || other.displayCompareAtAmount == displayCompareAtAmount)&&(identical(other.priceListId, priceListId) || other.priceListId == priceListId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,currency,amount,compareAtAmount,priceListId);
+    return Object.hash(runtimeType,id,currency,amount,displayAmount,compareAtAmount,displayCompareAtAmount,priceListId);
 }
 
 @override
 String toString() {
-    return 'Price(id: $id, currency: $currency, amount: $amount, compareAtAmount: $compareAtAmount, priceListId: $priceListId)';
+    return 'Price(id: $id, currency: $currency, amount: $amount, displayAmount: $displayAmount, compareAtAmount: $compareAtAmount, displayCompareAtAmount: $displayCompareAtAmount, priceListId: $priceListId)';
 }
 
 
@@ -263,7 +267,7 @@ abstract mixin class _$PriceCopyWith<$Res> implements $PriceCopyWith<$Res> {
   factory _$PriceCopyWith(_Price value, $Res Function(_Price) _then) = __$PriceCopyWithImpl;
 @override @useResult
 $Res call({
- String id,@JsonKey(unknownEnumValue: CurrencyCode.unknown) CurrencyCode? currency, String? amount, String? compareAtAmount, String? priceListId
+ String id,@JsonKey(unknownEnumValue: CurrencyCode.unknown) CurrencyCode? currency, String? amount, String? displayAmount, String? compareAtAmount, String? displayCompareAtAmount, String? priceListId
 });
 
 
@@ -280,12 +284,14 @@ class __$PriceCopyWithImpl<$Res>
 
 /// Create a copy of Price
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? currency = freezed,Object? amount = freezed,Object? compareAtAmount = freezed,Object? priceListId = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? currency = freezed,Object? amount = freezed,Object? displayAmount = freezed,Object? compareAtAmount = freezed,Object? displayCompareAtAmount = freezed,Object? priceListId = freezed,}) {
   return _then(_Price(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,currency: freezed == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
 as CurrencyCode?,amount: freezed == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+as String?,displayAmount: freezed == displayAmount ? _self.displayAmount : displayAmount // ignore: cast_nullable_to_non_nullable
 as String?,compareAtAmount: freezed == compareAtAmount ? _self.compareAtAmount : compareAtAmount // ignore: cast_nullable_to_non_nullable
+as String?,displayCompareAtAmount: freezed == displayCompareAtAmount ? _self.displayCompareAtAmount : displayCompareAtAmount // ignore: cast_nullable_to_non_nullable
 as String?,priceListId: freezed == priceListId ? _self.priceListId : priceListId // ignore: cast_nullable_to_non_nullable
 as String?,
   ));

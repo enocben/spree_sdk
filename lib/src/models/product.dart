@@ -26,6 +26,18 @@ import 'taxons.dart';
 part 'product.freezed.dart';
 part 'product.g.dart';
 
+(BigInt, int)? _decimalParts(String value) {
+  final match = RegExp(r'^([+-]?)(\d+)(?:\.(\d+))?$').firstMatch(value);
+  if (match == null) {
+    return null;
+  }
+  final fraction = match.group(3) ?? '';
+  return (
+    BigInt.parse('${match.group(1)}${match.group(2)}$fraction'),
+    fraction.length,
+  );
+}
+
 /// A price in a currency: decimal-string amounts.
 ///
 /// Source: `packages/sdk/src/types/generated/Price.ts`;
@@ -40,7 +52,9 @@ abstract class Price with _$Price {
     required String id,
     @JsonKey(unknownEnumValue: CurrencyCode.unknown) CurrencyCode? currency,
     String? amount,
+    String? displayAmount,
     String? compareAtAmount,
+    String? displayCompareAtAmount,
     String? priceListId,
   }) = _Price;
 
@@ -59,9 +73,30 @@ abstract class Price with _$Price {
   @override
   String? get amount;
 
+  /// Server-formatted amount for the active locale and market.
+  @override
+  String? get displayAmount;
+
   /// Compare-at amount as a decimal string, when reported.
   @override
   String? get compareAtAmount;
+
+  /// Server-formatted compare-at amount.
+  @override
+  String? get displayCompareAtAmount;
+
+  /// Compare-at amount, or null when there is no effective promotion.
+  ///
+  /// Spree reports a zero value when no compare-at price is set.
+  String? get compareAtAmountOrNull {
+    final value = compareAtAmount;
+    if (value == null ||
+        value.isEmpty ||
+        _decimalParts(value)?.$1 == BigInt.zero) {
+      return null;
+    }
+    return value;
+  }
 
   /// Owning price list, when reported.
   @override
@@ -499,7 +534,9 @@ abstract class Variant with _$Variant {
   @override
   Price get price;
 
-  /// Compare-at price, when set.
+  /// Price before applying price lists, when reported by Spree.
+  ///
+  /// This is not the promotion compare-at price; use [Price.compareAtAmount].
   @override
   Price? get originalPrice;
 
@@ -668,7 +705,9 @@ abstract class Product with _$Product {
   @override
   Price get price;
 
-  /// Compare-at price, when set.
+  /// Price before applying price lists, when reported by Spree.
+  ///
+  /// This is not the promotion compare-at price; use [Price.compareAtAmount].
   @override
   Price? get originalPrice;
 
@@ -715,6 +754,57 @@ abstract class Product with _$Product {
   /// Lowest prior price, when reported.
   @override
   PriceHistory? get priorPrice;
+
+  /// Whether the product has an effective compare-at price.
+  bool get isOnSale => price.compareAtAmountOrNull != null;
+
+  /// Discount percentage based on the effective compare-at price.
+  int? get discountPercent {
+    final amountText = price.amount;
+    final compareAtText = price.compareAtAmountOrNull;
+    if (amountText == null || compareAtText == null) {
+      return null;
+    }
+    final amount = _decimalParts(amountText);
+    final compareAt = _decimalParts(compareAtText);
+    if (amount == null || compareAt == null) {
+      return null;
+    }
+
+    final scale = amount.$2 > compareAt.$2 ? amount.$2 : compareAt.$2;
+    final amountValue = amount.$1 * BigInt.from(10).pow(scale - amount.$2);
+    final compareAtValue =
+        compareAt.$1 * BigInt.from(10).pow(scale - compareAt.$2);
+    if (compareAtValue <= BigInt.zero || amountValue >= compareAtValue) {
+      return null;
+    }
+
+    final numerator = (compareAtValue - amountValue) * BigInt.from(100);
+    return ((numerator + compareAtValue ~/ BigInt.from(2)) ~/ compareAtValue)
+        .toInt();
+  }
+
+  /// Expanded variants that have a price and are purchasable.
+  List<Variant> get pricedVariants => (variants ?? const <Variant>[])
+      .where((variant) => variant.price.amount != null && variant.purchasable)
+      .toList();
+
+  /// Preferred purchasable variant: buy-box first, then the first priced variant.
+  ///
+  /// The server may report a default variant that has no price. Callers should
+  /// use this value when selecting a variant for cart mutations.
+  Variant? get buyableVariant {
+    final candidates = pricedVariants;
+    if (candidates.isEmpty) {
+      return null;
+    }
+    for (final variant in candidates) {
+      if (variant.id == buyBoxVariantId) {
+        return variant;
+      }
+    }
+    return candidates.first;
+  }
 
   /// Serializes this product back to its JSON shape.
 }

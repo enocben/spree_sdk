@@ -7,6 +7,19 @@ import 'package:spree_sdk/src/transport/transport.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('HttpTransport sends a configured User-Agent', () async {
+    final transport = HttpTransport(
+      client: MockClient((http.BaseRequest request) async {
+        expect(request.headers['user-agent'], 'spree_sdk/1.0.2');
+        return http.Response('{}', 200);
+      }),
+      baseUrl: Uri.parse('https://api.mystore.com'),
+      userAgent: 'spree_sdk/1.0.2',
+    );
+
+    await transport.send(const SpreeRequest(method: 'GET', path: '/products'));
+  });
+
   group('HttpTransport URL handling', () {
     test('normalizeBaseUrl strips slashes and validates', () {
       expect(
