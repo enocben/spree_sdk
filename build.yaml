@@ -1,0 +1,13 @@
+targets:
+  $default:
+    builders:
+      freezed:
+        options:
+          build_extensions:
+            "^lib/src/models/{{}}.dart": "lib/src/models/generated/{{}}.freezed.dart"
+            "^test/{{}}.dart": "test/{{}}.freezed.dart"
+      source_gen|combining_builder:
+        options:
+          build_extensions:
+            "^lib/src/models/{{}}.dart": "lib/src/models/generated/{{}}.g.dart"
+            "^test/{{}}.dart": "test/{{}}.g.dart"

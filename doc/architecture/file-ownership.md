@@ -15,13 +15,15 @@ Shared contracts (table 2) freeze **before** parallel implementation; changing t
 | Auth provider interface | `lib/src/auth/provider.dart` (+ models) | core_implementer |
 | Errors | `lib/src/errors/*.dart` | core_implementer |
 | Pagination / utils | `lib/src/pagination.dart`, `lib/src/utils/*` | core_implementer |
-| Models + serialization | `lib/src/models/*.dart` (+ `*.g.dart` iff codegen approved) | models_agent |
-| Resources | `lib/src/resources/*.dart` (one file per area: `products.dart`, `carts.dart`, `cart_items.dart`, …, `customer*.dart`, `auth.dart`) | resources_agent(s), split by file |
+| Models + serialization | `lib/src/models/*.dart` (one class per source file) + `lib/src/models/generated/*.dart` (generated outputs only) | models_agent |
+| Resources | `lib/src/resources/*.dart` (one class per source file; grouped libraries use `part` files) | resources_agent(s), split by file |
 | Tests | `test/**` mirroring `lib/src/**` | same owner as the file under test |
 | Flutter adapter (separate package) | outside this repo/package | flutter_adapter_agent (only if needed) |
 | `pubspec.yaml` | dependency changes | orchestrator approval required (AGENTS.md §3.5); no agent edits unilaterally |
 
 This phase modifies **only** `doc/architecture/*` and `doc/decisions/*`. `lib/`, `test/`, `pubspec.yaml`, `doc/research/*` are untouched.
+
+Class declarations under `lib/src/` live in separate Dart files. Where multiple classes share library-level imports or private helpers, the class files are `part` files of the existing library root. Freezed and JSON serialization outputs live only under `lib/src/models/generated/`.
 
 ## 2. Shared stable contracts (freeze before parallel coding)
 

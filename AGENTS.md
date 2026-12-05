@@ -51,6 +51,8 @@ Keep these concerns separate:
 
 Prefer cohesive resource classes and typed request/response models. Public methods should use named parameters where appropriate and expose predictable Dart types.
 
+For handwritten Dart source under `lib/`, keep each class in its own file; a source file must not declare more than one class. Use `part` files when needed to preserve shared library scope. Put generated Dart files in a `generated/` subdirectory alongside their source files, and keep those directories limited to generated files. Configure code generators to write there; do not move generated files manually as a substitute for configuring generation.
+
 The public import should be:
 
 ```dart
