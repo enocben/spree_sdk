@@ -11,10 +11,38 @@
         "**/.symlinks": true,
         "**/.plugin_symlinks": true,
         ".dart_tool": true,
-        ".vscode": true
+        ".vscode": true,
+        ".claude": true,
+        ".codemaker": true,
+        ".commandcode": true,
+        ".hermes": true,
+        ".junie": true,
+        ".kiro": true,
+        ".kode": true,
+        ".minimax": true,
+        ".qwen": true,
+        ".tabnine": true,
+        ".vibe": true,
+        ".windsurf": true,
+        ".zcode": true,
+        ".zcode/skills": true
     },
     "hide-files.files": [
         ".dart_tool",
-        ".vscode"
+        ".vscode",
+        ".claude",
+        ".codemaker",
+        ".commandcode",
+        ".hermes",
+        ".junie",
+        ".kiro",
+        ".kode",
+        ".minimax",
+        ".qwen",
+        ".tabnine",
+        ".vibe",
+        ".windsurf",
+        ".zcode",
+        ".zcode/skills"
     ]
 }
