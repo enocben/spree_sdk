@@ -1218,6 +1218,7 @@ Map<String, dynamic> _$StoreCreditToJson(_StoreCredit instance) =>
     };
 
 _Cart _$CartFromJson(Map<String, dynamic> json) => _Cart(
+  id: json['id'] as String?,
   marketId: json['market_id'] as String?,
   channelId: json['channel_id'] as String?,
   preferredStockLocationId: json['preferred_stock_location_id'] as String?,
@@ -1315,6 +1316,7 @@ _Cart _$CartFromJson(Map<String, dynamic> json) => _Cart(
 );
 
 Map<String, dynamic> _$CartToJson(_Cart instance) => <String, dynamic>{
+  'id': ?instance.id,
   'market_id': instance.marketId,
   'channel_id': instance.channelId,
   'preferred_stock_location_id': instance.preferredStockLocationId,

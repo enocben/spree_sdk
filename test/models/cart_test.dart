@@ -9,6 +9,7 @@ void main() {
     test('parses null totals and empty collections', () {
       final cart = Cart.fromJson(loadFixture('cart_empty.json'));
 
+      expect(cart.id, 'cart_001');
       expect(cart.number, 'cart-001');
       expect(cart.token, 'guest-token-001');
       expect(cart.totalQuantity, 0);
@@ -32,6 +33,14 @@ void main() {
     test('round-trips through toJson', () {
       final cart = Cart.fromJson(loadFixture('cart_empty.json'));
       expect(Cart.fromJson(cart.toJson()), equals(cart));
+    });
+
+    test('accepts legacy carts without an id', () {
+      final json = loadFixture('cart_empty.json')..remove('id');
+      final cart = Cart.fromJson(json);
+
+      expect(cart.id, isNull);
+      expect(cart.toJson().containsKey('id'), isFalse);
     });
   });
 

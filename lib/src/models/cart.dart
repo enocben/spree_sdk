@@ -1607,6 +1607,7 @@ abstract class Cart with _$Cart {
   /// Creates a cart.
   @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
   const factory Cart({
+    @JsonKey(includeIfNull: false) String? id,
     String? marketId,
     String? channelId,
     String? preferredStockLocationId,

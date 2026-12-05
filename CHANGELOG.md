@@ -1,3 +1,14 @@
+## 2.0.1
+
+### Added
+
+- Expose the server-provided cart `id` while keeping it optional for existing
+  constructors and older responses.
+
+### Compatibility
+
+- Freezed `.when()` callbacks for `Cart` must accept the new `id` value.
+
 ## 2.0.0
 
 ### Breaking changes
